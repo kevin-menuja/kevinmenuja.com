@@ -68,7 +68,183 @@ export const caseStudies:Record<string,CaseStudy>={
    {challenge:"Demonstrate the system without exposing customer data",approach:"Publish synthetic users, vehicles and pricing in the MySQL schema; exclude original transaction and identity records.",tradeoff:"Demo fixtures and payment-oriented screens do not establish live rental or payment operation."}],
   evidence:[{label:"PHP syntax validation",detail:"Published case study records syntax checks across 29 PHP files; no full acceptance claimed.",path:"docs/CASE_STUDY.md"},{label:"Pricing implementation",detail:"Shared reservation pricing and overlap functions.",path:"includes/pricing.php"},{label:"Architecture",detail:"PHP application structure, database and booking flow.",path:"docs/ARCHITECTURE.md"},{label:"Demo scope",detail:"Synthetic fixtures and local setup instructions.",path:"README.md"}],
   scope:"Local portfolio demo; homepage captured from isolated synthetic MySQL data. No complete booking acceptance, concurrent fleet integrity or live settlement is established."
- }
+ },
+"tavriq-pos": {
+    "category": "business",
+    "status": "Under development · Alpha 4",
+    "revision": "",
+    "role": "Independent · Restaurant SaaS",
+    "features": [
+      "Tenant-scoped restaurant and outlet workspaces",
+      "Transactional checkout and recorded tenders",
+      "Outlet reporting and inventory movement history"
+    ],
+    "decisions": [],
+    "evidence": [],
+    "scope": "Under active development; private source, local-only prototype and no public production or demo availability claimed."
+  },
+  "startek-nexus": {
+    "category": "business",
+    "status": "Development candidate",
+    "revision": "",
+    "role": "Business operations · CRM",
+    "features": [
+      "Client and project management",
+      "Task lists and Kanban workspace",
+      "Staff access and business audit events"
+    ],
+    "decisions": [],
+    "evidence": [],
+    "scope": "Publication approval and current production acceptance are not established. Source and live demo links are withheld until available."
+  },
+  "globetrek-adventures": {
+    "category": "academic",
+    "status": "Completed coursework",
+    "revision": "f8bf44877b01a3124950c97a1a7a78cb53b7c344",
+    "role": "Academic · Travel booking",
+    "features": [
+      "Travel package discovery and filtering",
+      "Customer bookings and profile pages",
+      "Staff and administrator dashboards"
+    ],
+    "decisions": [],
+    "evidence": [
+      {
+        "label": "Repository documentation",
+        "detail": "Published coursework source, README and historical application screenshots.",
+        "path": "README.md"
+      }
+    ],
+    "scope": "Academic demonstration only; payment simulation, not a real gateway. Some standalone pages remain placeholders."
+  },
+  "the-green-basket": {
+    "category": "academic",
+    "status": "Completed coursework",
+    "revision": "f776b8483e7900942fcf1b38a53bf9ba48364eb4",
+    "role": "Academic · Java desktop",
+    "features": [
+      "Product creation and management",
+      "Product search by category",
+      "Manager and sales assistant interfaces"
+    ],
+    "decisions": [],
+    "evidence": [
+      {
+        "label": "Repository documentation",
+        "detail": "Published source and historical coursework screenshots.",
+        "path": "docs/CASE_STUDY.md"
+      }
+    ],
+    "scope": "Classroom demonstration with basic insecure demo authentication and file-based persistence; not a production retail application."
+  },
+  "kmc-event-management": {
+    "category": "academic",
+    "status": "Educational case study",
+    "revision": "b1f93c3fedf80d68681ef400183929ac83eabe31",
+    "role": "Academic · Service-oriented application",
+    "features": [
+      "Event browsing and search",
+      "Organizer event management",
+      "Registration and capacity validation"
+    ],
+    "decisions": [],
+    "evidence": [
+      {
+        "label": "Repository documentation",
+        "detail": "Published source documentation records a successful .NET Release build.",
+        "path": "docs/CASE_STUDY.md"
+      }
+    ],
+    "scope": "Educational simulation, not an official municipal deployment; live database and end-to-end acceptance are not established."
+  },
+  "ecosprout-plant-nursery": {
+    "category": "portfolio",
+    "status": "Portfolio demonstration",
+    "revision": "cd2cf0624a796cb88e24db1a6a03c0b455ba9237",
+    "role": "Portfolio · Nursery operations",
+    "features": [
+      "Plant catalog and shopping cart",
+      "Gardening workshop registration",
+      "Stock and customer-query management"
+    ],
+    "decisions": [],
+    "evidence": [
+      {
+        "label": "Repository documentation",
+        "detail": "Published source and README document synthetic demonstration data and PHP syntax validation.",
+        "path": "docs/CASE_STUDY.md"
+      }
+    ],
+    "scope": "Portfolio demo only; no live nursery or payment service, and end-to-end acceptance is not established."
+  },
+  "startek-corporate-website": {
+    "category": "business",
+    "status": "Source published",
+    "revision": "2711ce70e61eeb5019adbf35de7443044ec76ead",
+    "role": "Business · Corporate website",
+    "features": [
+      "Responsive company navigation",
+      "Three business-division showcases",
+      "Capabilities, work and insights sections"
+    ],
+    "decisions": [],
+    "evidence": [
+      {
+        "label": "Repository documentation",
+        "detail": "Public repository README documents the site structure and build workflow.",
+        "path": "README.md"
+      }
+    ],
+    "scope": "Live deployment and complete browser acceptance have not been independently verified."
+  },
+  "startek-socials": {
+    "category": "business",
+    "status": "Source published",
+    "revision": "0836c0855c2414b7837c15592ae14ca7d277afb0",
+    "role": "Business · Links hub",
+    "features": [
+      "Parent-brand social links",
+      "Specialist division profiles",
+      "Responsive static landing page"
+    ],
+    "decisions": [],
+    "evidence": [
+      {
+        "label": "Repository documentation",
+        "detail": "Public source README and repository homepage metadata.",
+        "path": "README.md"
+      }
+    ],
+    "scope": "Static links page; destination and hosting availability are not freshly verified."
+  },
+  "kevinmenuja.com": {
+    "category": "portfolio",
+    "status": "Portfolio website · Ongoing refinement",
+    "revision": "f5f7cacc1d2230181c960417e05c830946888f6c",
+    "role": "Portfolio · Personal website",
+    "features": [
+      "Searchable project showcase",
+      "Technical case studies and insights",
+      "Accessible light and dark themes"
+    ],
+    "decisions": [],
+    "evidence": [],
+    "scope": "Current local refinements are not claimed to be deployed to the public website."
+  },
+  "opspilot-ai": {
+    "category": "portfolio",
+    "status": "Local prototype",
+    "revision": "",
+    "role": "Portfolio · Applied AI prototype",
+    "features": [
+      "Ticket classification and assignment suggestions",
+      "Allowlisted assistant tools",
+      "Human approval and audit workflow"
+    ],
+    "decisions": [],
+    "evidence": [],
+    "scope": "Local demonstration only, not an authenticated production SaaS. No public repository or live service verified."
+  }
 };
 
 export function sourceUrl(slug:string,revision:string,path:string){

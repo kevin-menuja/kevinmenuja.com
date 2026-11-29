@@ -1,3 +1,4 @@
+import { featuredProjects, projects } from "../app/projects.ts";
 import {chromium,firefox,webkit} from "playwright";
 import {spawn} from "node:child_process";
 import assert from "node:assert/strict";
@@ -17,13 +18,20 @@ try{
    await page.goto(url,{waitUntil:"load"});
    await page.evaluate(()=>document.fonts.ready);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Homepage overflow");
-   assert.equal(await page.locator(".project").count(),6);
+   assert.equal(await page.locator(".project").count(),featuredProjects.length);
    assert.equal(await page.locator(".hero-side,#lab,.motion-toggle").count(),0);
    await page.getByRole("button",{name:"Switch to light mode"}).click();
    assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
    await page.reload();
    assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
    await page.getByRole("button",{name:"Switch to dark mode"}).click();
+   await page.goto(url+"/work");
+   assert.equal(await page.locator(".project").count(),projects.length);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Work page overflow");
+   await page.getByRole("button",{name:"Academic projects"}).click();
+   assert(await page.locator(".project").count()<projects.length);
+   await page.getByRole("button",{name:"All projects"}).click();
+   assert.equal(await page.locator(".project").count(),projects.length);
    for(const slug of slugs){
     assert.equal((await page.goto(url+"/projects/"+slug)).status(),200);
     await page.locator(".case-figure img").scrollIntoViewIfNeeded();

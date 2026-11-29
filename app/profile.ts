@@ -17,7 +17,7 @@ export const profile = {
     {title:"G.C.E. Ordinary Level",detail:"Christ King College, Pannipitiya",note:"School education.",status:"Completed"}
   ],
   experience: [
-    {label:"INDEPENDENT ENGINEERING",title:"Business software & freelance development",description:"Developing practical applications for business operations, including the independently developed Rice & Kottu Hut POS and work on print-shop operational software. My portfolio documents the implementation and scope of these projects.",link:"/projects/rice-and-kottu-hut-pos",linkLabel:"Restaurant POS case study"},
+    {label:"INDEPENDENT ENGINEERING",title:"Business software & freelance development",description:"Developing practical applications for business operations, including Tavriq POS (under development) and print-shop operational software. My portfolio documents the implementation and scope of these projects.",link:"/projects/tavriq-pos",linkLabel:"Tavriq POS case study"},
     {label:"COLLABORATIVE ENGINEERING",title:"ServiceOps — higher diploma final project",description:"Worked in a five-person group with allocated responsibilities in project management, solution architecture and backend integration. The completed system covers service operations; AI Copilot capabilities are a future direction, not part of the completed group application.",link:"/projects/serviceops-group-project",linkLabel:"ServiceOps case study"},
     {label:"TECHNOLOGY ENTREPRENEURSHIP",title:"Startek (PVT) LTD",description:"My entrepreneurial work connects digital marketing, web development and printing services through Startek Digital, Startek Web Hub and Startek Print Hub. These business contexts inform my interest in workflow automation and practical SaaS products."}
   ],
@@ -26,5 +26,5 @@ export const profile = {
     {title:"AI-powered development",description:"Use AI-assisted tools thoughtfully, validate their output and develop independent engineering judgment."},
     {title:"Quality and ownership",description:"Prioritize maintainability, security, testing, clear documentation and responsible delivery."}
   ],
-  opportunities: "Open to international remote software engineering roles, freelance development and technology collaborations. Interested in full-stack applications, applied AI integration and practical SaaS products."
+  opportunities: "Open to international remote software engineering employment, recruitment conversations and technical interviews. This personal portfolio showcases engineering experience and educational work; it does not offer paid services."
 } as const;

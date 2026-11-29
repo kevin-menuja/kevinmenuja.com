@@ -1,0 +1,4 @@
+import Link from "next/link";
+import {SiteNav} from "./components/site-nav";
+import {SiteFooter} from "./components/ui";
+export default function NotFound(){return <><a className="skip" href="#main">Skip to content</a><SiteNav/><main id="main" className="shell case-page"><header className="case-head"><p className="eyebrow">404 / PAGE NOT FOUND</p><h1>This page could not be found.</h1><p className="lead">The page may have moved. Explore the portfolio, search the project catalog or review my professional profile.</p><div className="actions"><Link className="button primary" href="/">Back to homepage</Link><Link className="button secondary" href="/work">Search projects</Link><Link className="button secondary" href="/resume">View CV</Link><Link className="button secondary" href="/insights">Browse insights</Link></div></header></main><SiteFooter/></>}

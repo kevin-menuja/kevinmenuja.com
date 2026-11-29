@@ -8,5 +8,5 @@ const variants:Record<string,{url:string;width:number}[]>=manifest;
 export function ResponsiveImage({src,alt,width,height,sizes,loading="lazy",...props}:Props){
   const srcSet=variants[src]?.map(({url,width})=>url+" "+width+"w").join(", ");
   // eslint-disable-next-line @next/next/no-img-element
-  return <img {...props} src={src} srcSet={srcSet} sizes={sizes} alt={alt} width={width} height={height} loading={loading} decoding={loading==="eager"?"sync":"async"}/>;
+  return <img {...props} src={src} srcSet={srcSet} sizes={sizes} alt={alt} width={width} height={height} loading={loading} decoding={props.fetchPriority==="high"?"sync":"async"}/>;
 }

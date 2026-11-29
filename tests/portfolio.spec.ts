@@ -1,3 +1,7 @@
+import { flagshipEvidence } from "../app/flagship-evidence";
+import { additionalScreenshots } from "../app/project-evidence";
+import { featuredProjects, projects, projectRepository } from "../app/projects";
+import { caseStudies } from "../app/case-studies";
 import {expect,test} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -11,16 +15,17 @@ for(const width of [1440,768,390,320]){
     await page.goto("/");
     await page.evaluate(()=>document.fonts.ready);
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator(".project")).toHaveCount(6);
+    await expect(page.locator(".project")).toHaveCount(featuredProjects.length);
     await expect(page.locator(".portrait")).toBeVisible();
     for(const img of await page.locator(".project-img").all()){
       await img.scrollIntoViewIfNeeded();
       await expect.poll(()=>img.evaluate((node:HTMLImageElement)=>node.complete&&node.naturalWidth>0)).toBe(true);
     }
+    await page.evaluate(()=>document.fonts.ready);
     const layout=await page.evaluate(()=>({
       overflow:document.documentElement.scrollWidth>innerWidth,
       background:getComputedStyle(document.body).backgroundColor,
-      fonts:["Manrope Variable","Inter Variable","JetBrains Mono Variable"].every(f=>document.fonts.check('500 14px "'+f+'"'))
+      fonts:["--font-manrope","--font-inter","--font-mono"].every(f=>{const family=getComputedStyle(document.documentElement).getPropertyValue(f).trim().split(",")[0];return !!family&&[...document.fonts].some(face=>face.family.replace(/["']/g,"")===family.replace(/["']/g,"")&&face.status==="loaded");})
     }));
     expect(layout).toEqual({overflow:false,background:"rgb(11, 13, 16)",fonts:true});
     expect(errors).toEqual([]);
@@ -40,7 +45,7 @@ test("mobile navigation is keyboard operable and closes after selecting a sectio
   await menu.press("Enter");
   await page.getByRole("navigation",{name:"Mobile navigation"}).getByRole("link",{name:"Work"}).click();
   await expect(menu).toHaveAttribute("aria-expanded","false");
-  await expect(page).toHaveURL(/#work$/);
+  await expect(page).toHaveURL(/\/work$/);
 });
 for(const slug of slugs){
   test("case study "+slug,async({page})=>{
@@ -115,7 +120,7 @@ test("all architecture overviews expose the selected layer",async({page})=>{
     await page.goto("/projects/"+slug);
     const section=page.locator(".architecture-explorer");
     const buttons=section.locator(".architecture-nodes button");
-    await expect(buttons).toHaveCount(3);
+    await expect(buttons).toHaveCount(flagshipEvidence[slug]?.architecture.length??3);
     await buttons.nth(2).click();
     await expect(buttons.nth(2)).toHaveAttribute("aria-pressed","true");
     await expect(section.locator(".architecture-detail p")).not.toBeEmpty();
@@ -126,7 +131,7 @@ test("all gallery assets are real local images that load",async({page})=>{
   for(const slug of ["rice-and-kottu-hut-pos","serviceops-group-project","nwsdb-smart-water-billing-system","printxpress"]){
     await page.goto("/projects/"+slug);
     const gallery=page.locator(".evidence-gallery"),img=gallery.locator(".case-figure img");
-    const count=slug==="serviceops-group-project"||slug==="printxpress"?3:2;
+    const count=1+(additionalScreenshots[slug]?.length??0);
     for(let i=0;i<count;i++){
       await img.scrollIntoViewIfNeeded();
       await expect.poll(()=>img.evaluate((n:HTMLImageElement)=>n.complete&&n.naturalWidth>0)).toBe(true);
@@ -137,7 +142,7 @@ test("all gallery assets are real local images that load",async({page})=>{
 
 test("expanded accessibility scan on interactive states",async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto("/#work");
+  await page.goto("/work");
   await page.getByRole("button",{name:"Business applications"}).click();
   const home=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
   expect(home.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
@@ -160,19 +165,19 @@ test("professional identity is consistent and supported by public content",async
 });
 
 test("project discovery supports category, technology and empty-state reset",async({page})=>{
- await page.goto("/#work");
+ await page.goto("/work");
  const filter=page.getByRole("group",{name:"Filter projects"});
  await filter.getByRole("button",{name:"Business applications"}).click();
- await expect(page.locator(".project")).toHaveCount(2);
+ await expect(page.locator(".project")).toHaveCount(projects.filter(p=>caseStudies[p.slug].category==="business").length);
  await filter.getByRole("button",{name:"Academic projects"}).click();
- await expect(page.locator(".project")).toHaveCount(3);
+ await expect(page.locator(".project")).toHaveCount(projects.filter(p=>caseStudies[p.slug].category==="academic").length);
  await filter.getByRole("button",{name:"All projects"}).click();
  await page.getByRole("textbox",{name:"Search projects"}).fill("PostgreSQL");
- await expect(page.locator(".project")).toHaveCount(3);
+ await expect(page.locator(".project")).toHaveCount(projects.filter(p=>[p.name,p.kind,p.summary,...p.stack].join(" ").toLowerCase().includes("postgresql")).length);
  await page.getByRole("textbox",{name:"Search projects"}).fill("no matching thing");
  await expect(page.locator(".project")).toHaveCount(0);
  await page.getByRole("button",{name:"Clear filters"}).click();
- await expect(page.locator(".project")).toHaveCount(6);
+ await expect(page.locator(".project")).toHaveCount(projects.length);
 });
 
 test("all case studies present contribution, decisions and pinned evidence",async({page})=>{
@@ -191,7 +196,7 @@ test("technical insight pages are discoverable and contain source-backed content
  await expect(page.locator("#insights article")).toHaveCount(4);
  await page.getByRole("link",{name:"All technical insights"}).click();
  await expect(page).toHaveURL(/\/insights$/);
- await expect(page.locator(".insight-grid article")).toHaveCount(4);
+ await expect(page.locator(".insight-grid article")).toHaveCount(10);
  for(const slug of ["reliable-pos-checkout","service-oriented-architecture","preserving-financial-history","ai-assisted-engineering"]){
   const response=await page.goto("/insights/"+slug);
   expect(response?.status()).toBe(200);
@@ -220,18 +225,18 @@ test("contact composer validates input and copies a synthetic draft using a test
  await form.getByLabel("Email address").fill("invalid-address");
  expect(await form.getByLabel("Email address").evaluate((el:HTMLInputElement)=>el.validity.typeMismatch)).toBe(true);
  await form.getByLabel("Email address").fill("recruiter@example.test");
- await form.getByLabel("Inquiry type").selectOption("Technical collaboration");
- await form.getByLabel("Message",{exact:true}).fill("Hello, I would like to discuss a technical collaboration.");
+ await form.getByLabel("Inquiry type").selectOption("Recruitment follow-up");
+ await form.getByLabel("Message",{exact:true}).fill("Hello, I would like to follow up on an engineering interview.");
  await form.getByRole("button",{name:"Copy draft"}).click();
  await expect(form.getByRole("status")).toContainText("Draft copied");
- await expect(page.locator("#test-copy-output")).toHaveValue(/Subject: Technical collaboration/);
+ await expect(page.locator("#test-copy-output")).toHaveValue(/Subject: Recruitment follow-up/);
  await expect(page.locator("#test-copy-output")).toHaveValue(/Reply email: recruiter@example.test/);
  await form.getByLabel("Your name").fill("   ");
  await form.getByRole("button",{name:"Copy draft"}).click();
  await expect(form.getByRole("status")).toContainText("Enter your name");
 });
 
-test("preview privacy settings prevent measurement and preserve robots restrictions",async({page,request})=>{
+test("environment-specific privacy settings and robots restrictions",async({page,request})=>{
  await page.addInitScript(()=>localStorage.setItem("km-analytics","on"));
  const requests:string[]=[];
  page.on("request",r=>requests.push(r.url()));
@@ -244,10 +249,10 @@ test("preview privacy settings prevent measurement and preserve robots restricti
  expect(headers["x-content-type-options"]).toBe("nosniff");
  expect(headers["x-frame-options"]).toBe("DENY");
  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
- expect(await home.text()).toContain("noindex");
- expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
- const sitemap=await (await request.get("/sitemap.xml")).text();
- expect(sitemap).not.toContain("<loc>");
+ const production=process.env.VERCEL_ENV==="production";
+ const html=await home.text(),robots=await (await request.get("/robots.txt")).text(),sitemap=await (await request.get("/sitemap.xml")).text();
+ if(production){expect(html).toContain('content="index, follow"');expect(robots).toContain("Allow: /");expect(sitemap).toContain("<loc>");}
+ else{expect(html).toContain("noindex");expect(robots).toContain("Disallow: /");expect(sitemap).not.toContain("<loc>");}
 });
 
 test("new pages pass accessibility and responsive layout checks",async({page})=>{
@@ -280,7 +285,7 @@ test("recruiter profile and PDF download preserve the approved identity",async({
  await expect(page).toHaveURL(/\/resume$/);
  await expect(page.locator("h1")).toHaveText("Kevin Menuja");
  await expect(page.locator(".recruitment-title")).toHaveText("AI Powered Full-Stack Software Engineer");
- await expect(page.locator(".recruitment-projects").first().locator("article")).toHaveCount(4);
+ await expect(page.locator(".recruitment-projects").first().locator("article")).toHaveCount(5);
  await expect(page.locator(".recruitment-projects").last().locator("article")).toHaveCount(3);
  await expect(page.locator(".recruitment-page")).toContainText("AI Copilot remains a future direction");
  await expect(page.getByRole("link",{name:"Contact for recruitment"})).toHaveAttribute("href",/^mailto:kevinmenuja11@gmail\.com\?subject=/);
@@ -357,17 +362,12 @@ test("site audio plays voice then loops music, persists across client navigation
  const music=await request.get("/audio/ambient.m4a");
  expect(music.status()).toBe(200);
  expect((await music.body()).length).toBeGreaterThan(200000);
- await page.addInitScript(()=>{
-  const original=HTMLMediaElement.prototype.play;
-  let calls=0;
-  Object.defineProperty(HTMLMediaElement.prototype,"play",{configurable:true,value:function(this:HTMLMediaElement){calls++;if(calls===1)return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));return original.call(this);}});
- });
  await page.setViewportSize({width:1440,height:900});
  await page.goto("/");
  const audio=page.locator("#site-audio");
  await expect(audio).toHaveAttribute("src","/audio/introduction.mp3");
- await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.duration)).toBeGreaterThan(26);
  await page.getByRole("button",{name:"Enable website audio"}).click();
+ await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.duration)).toBeGreaterThan(26);
  await expect(page.getByRole("button",{name:"Mute website audio"})).toBeVisible();
  await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeGreaterThan(0);
  await audio.evaluate((a:HTMLAudioElement)=>{a.currentTime=a.duration-.25;});
@@ -387,25 +387,131 @@ test("site audio plays voice then loops music, persists across client navigation
  await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
  await page.locator(".navlinks").getByRole("link",{name:"CV",exact:true}).click();
  await expect(page).toHaveURL(/\/resume$/);
- await expect(audio).toHaveAttribute("data-persistence","yes");
  expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+ await expect(audio).toHaveAttribute("data-persistence","yes");
  await page.reload();
  await expect(audio).toHaveAttribute("src","/audio/ambient.m4a");
- expect(await audio.evaluate((a:HTMLAudioElement)=>a.muted)).toBe(false);
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+
 });
 
-test("site audio attempts autoplay on arrival without a click",async({page})=>{
+test("site audio is opt-in and respects stored mute",async({page})=>{
  await page.addInitScript(()=>{
   localStorage.setItem("km-site-audio","off");
   const original=HTMLMediaElement.prototype.play;
-  Object.defineProperty(HTMLMediaElement.prototype,"play",{configurable:true,value:function(this:HTMLMediaElement){this.dataset.autoplayAttempt="yes";this.dataset.autoplayMuted=String(this.muted);return original.call(this);}});
+  Object.defineProperty(HTMLMediaElement.prototype,"play",{configurable:true,value:function(this:HTMLMediaElement){this.dataset.autoplayAttempt="yes";return original.call(this);}});
  });
  await page.goto("/resume");
- const audio=page.locator("#site-audio");
- await expect(audio).toHaveAttribute("data-autoplay-attempt","yes");
- await expect(audio).toHaveAttribute("data-autoplay-muted","false");
- await expect(audio).toHaveAttribute("src","/audio/introduction.mp3");
- await page.reload();
- await expect(audio).toHaveAttribute("data-autoplay-attempt","yes");
- await expect(audio).toHaveAttribute("data-autoplay-muted","false");
+ await expect(page.getByRole("button",{name:"Enable website audio"})).toBeVisible();
+ expect(await page.locator("#site-audio").getAttribute("data-autoplay-attempt")).toBeNull();
+ expect(await page.locator("#site-audio").evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+});
+
+test("expanded project catalog, archive and secure external navigation",async({page,context,request})=>{
+ await page.goto("/#work");
+ const cards=page.locator(".showcase-card");
+ await expect(cards).toHaveCount(featuredProjects.length);
+ await expect(cards.locator("h3")).toHaveText(["Tavriq POS","Startek Nexus CRM","Startek Print Hub POS","ServiceOps","OpsPilot AI"]);
+ await expect(cards.first()).toContainText("Under development");
+ await expect(page.locator("#work")).not.toContainText("Rice & Kottu Hut POS");
+ await expect(page.getByRole("group",{name:"Filter projects"})).toHaveCount(0);
+ await page.getByRole("link",{name:"View all projects & work"}).click();
+ await expect(page).toHaveURL(/\/work$/);
+ await expect(page.getByRole("heading",{name:"Projects & work.",level:1})).toBeVisible();
+ await expect(cards).toHaveCount(projects.length);
+ await expect(page.getByRole("link",{name:"GitHub profile README"})).toHaveAttribute("href","https://github.com/kevin-menuja/kevin-menuja");
+ await expect(cards.filter({hasText:"Rice & Kottu Hut POS"})).toHaveCount(1);
+ const filter=page.getByRole("group",{name:"Filter projects"});
+ for(const [label,category] of [["Business applications","business"],["Academic projects","academic"],["Portfolio demos","portfolio"],["In development","development"],["All projects","all"]]){
+  const matching=projects.filter(p=>category==="all"||(category==="development"?p.development:caseStudies[p.slug].category===category));
+  const btn=filter.getByRole("button",{name:label,exact:true});
+  await btn.click();
+  await expect(cards).toHaveCount(matching.length);
+  await expect(btn.locator(".showcase-filter-count")).toHaveText(String(matching.length));
+ }
+ for(const [i,p] of projects.entries()){
+  const card=cards.nth(i);
+  await expect(card.getByRole("link",{name:"Case study",exact:true})).toHaveAttribute("href","/projects/"+p.slug);
+  const repo=projectRepository(p);
+  if(repo)await expect(card.getByRole("link",{name:/GitHub — source code/})).toHaveAttribute("href",repo);
+  else await expect(card.getByRole("link",{name:/GitHub — source code/})).toHaveCount(0);
+ }
+ for(const p of projects){
+  expect((await request.get("/projects/"+p.slug)).status()).toBe(200);
+ }
+ const inspect=async()=>{
+  const failures=await page.locator("a[href]").evaluateAll(anchors=>anchors.filter(a=>{
+   const href=a.getAttribute("href")??"";
+   return /^https?:\/\//i.test(href)?a.getAttribute("target")!=="_blank"||!a.getAttribute("rel")?.split(/\s+/).includes("noopener")||!a.getAttribute("rel")?.split(/\s+/).includes("noreferrer"):a.getAttribute("target")==="_blank";
+  }).map(a=>a.getAttribute("href")));
+  expect(failures).toEqual([]);
+ };
+ for(const route of ["/","/work","/resume","/privacy","/insights/reliable-pos-checkout",...projects.map(p=>"/projects/"+p.slug)]){
+  await page.goto(route);await inspect();
+ }
+ await page.goto("/");
+ await context.route("https://github.com/**",route=>route.fulfill({status:200,body:"External destination intercepted for test"}));
+ const popupPromise=page.waitForEvent("popup");
+ await page.locator(".hero").getByRole("link",{name:"GitHub",exact:true}).click();
+ const popup=await popupPromise;await popup.waitForLoadState();
+ expect(popup.url()).toMatch(/^https:\/\/github\.com\//);
+ await popup.close();expect(page.url()).toContain("127.0.0.1");
+});
+
+test("flagship evidence, galleries, architecture and on-demand video",async({page,request})=>{
+ for(const p of featuredProjects){
+  const evidence=flagshipEvidence[p.slug];
+  const mediaRequests:string[]=[];
+  const listener=(r:import("@playwright/test").Request)=>{if(r.url().includes("/media/phase8/")&&/\.(webm|mp4)$/.test(r.url()))mediaRequests.push(r.url());};
+  page.on("request",listener);
+  await page.goto("/projects/"+p.slug);
+  await expect(page.getByRole("heading",{name:"Project overview",exact:true})).toBeVisible();
+  for(const id of ["data-model-title","api-boundary-title","demo-title","decisions-heading","verification-title","milestones-title"])await expect(page.locator("#"+id)).toBeVisible();
+  await expect(page.locator(".architecture-nodes button")).toHaveCount(evidence.architecture.length);
+  await page.locator(".architecture-nodes button").last().click();
+  await expect(page.locator(".architecture-detail h3")).toHaveText(evidence.architecture.at(-1)!.title);
+  const gallery=page.locator(".evidence-gallery");
+  const count=1+additionalScreenshots[p.slug].length;
+  for(let i=0;i<count;i++){
+   await gallery.locator(".case-figure img").scrollIntoViewIfNeeded();
+   await expect.poll(()=>gallery.locator(".case-figure img").evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
+   if(i<count-1)await gallery.getByRole("button",{name:"Next screenshot",exact:true}).click();
+  }
+  const video=page.locator(".flagship-video video");
+  await expect(video).toBeHidden();
+  expect(mediaRequests).toEqual([]);
+  await page.locator(".flagship-video summary").click();
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute("preload","none");
+  const result=await video.evaluate(async(el:HTMLVideoElement)=>{el.muted=true;await el.play();return {duration:el.duration,ready:el.readyState};});
+  expect(result.duration).toBeGreaterThan(3);expect(result.ready).toBeGreaterThan(1);
+  await video.evaluate((el:HTMLVideoElement)=>el.pause());
+  const r=await request.get("/media/phase8/"+evidence.video.file+".webm",{headers:{Range:"bytes=0-99"}});
+  expect([200,206]).toContain(r.status());
+  await page.locator(".flagship-video summary").click();
+  await expect(video).toBeHidden();
+  page.off("request",listener);
+  if(!projectRepository(p))await expect(page.getByRole("link",{name:"View repository"})).toHaveCount(0);
+ }
+});
+
+test("local brand sprite resolves authentic icons without losing accessible link names",async({page,request})=>{
+ const response=await request.get("/icons/brands.svg");
+ expect(response.status()).toBe(200);
+ expect(response.headers()["content-type"]).toContain("image/svg+xml");
+ const svg=await response.text();
+ const ids=new Set([...svg.matchAll(/<symbol id="([^"]+)"/g)].map(match=>match[1]));
+ expect(ids.size).toBe(30);
+ for(const route of ["/","/work","/resume"]){
+  await page.goto(route);
+  const icons=page.locator("svg.brand-icon");
+  expect(await icons.count()).toBeGreaterThan(0);
+  const refs=await icons.locator("use").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("href")));
+  expect(refs.length).toBe(await icons.count());
+  for(const ref of refs){expect(ref?.startsWith("/icons/brands.svg#")).toBe(true);expect(ids.has(ref!.split("#")[1])).toBe(true);}
+  await page.locator(".social-links").scrollIntoViewIfNeeded();
+  await expect(page.getByRole("link",{name:"YouTube",exact:true})).toBeVisible();
+  const visible=page.locator(".social-links .brand-icon use").first();
+  await expect.poll(()=>visible.evaluate((el:SVGGraphicsElement)=>el.getBBox().width)).toBeGreaterThan(0);
+ }
 });

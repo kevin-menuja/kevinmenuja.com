@@ -9,8 +9,15 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test:e2e": "playwright test",
-    "check:release": "npm run lint && npm run build && npm run typecheck && npm run test:e2e && node scripts/check-cross-browser.mjs && npm audit --omit=dev --audit-level=high",
-    "generate:cv": "node scripts/generate-resume.mjs"
+    "check:release": "npm run lint && npm run build && npm run typecheck && npm run test:lab && npm run test:assistant && npm run test:insights && npm run test:github && npm run test:security && npm run test:e2e && node scripts/check-cross-browser.mjs && npm audit --audit-level=high && npm audit --omit=dev --audit-level=high",
+    "generate:cv": "node scripts/generate-resume.mjs",
+    "test:lab": "node --test scripts/test-lab-engine.mjs",
+    "test:assistant": "node --test scripts/test-assistant.mjs",
+    "test:insights": "node --test scripts/test-insights.mjs",
+    "sync:github": "node scripts/sync-github.mjs",
+    "test:github": "node --test scripts/test-github-sync.mjs",
+    "test:security": "node --test scripts/test-security.mjs",
+    "smoke:release": "node scripts/smoke-release.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.0",
@@ -20,9 +27,11 @@
     "@vercel/speed-insights": "2.1.0",
     "gsap": "3.15.1",
     "lenis": "1.3.28",
+    "lucide-react": "1.83.0",
     "next": "16.4.6",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "simple-icons": "11.15.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

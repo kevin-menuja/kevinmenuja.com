@@ -1,5 +1,6 @@
-type Article={slug:string;title:string;category:string;description:string;sections:{title:string;paragraphs:string[]}[];project:string;source:string};
-export const articles:Article[]=[
+import {newArticles} from "./insights-new.ts";
+export type Article={slug:string;title:string;category:string;description:string;sections:{title:string;paragraphs:string[]}[];project:string;source:string};
+const originalArticles:Article[]=[
  {slug:"reliable-pos-checkout",title:"Designing reliable checkout workflows",category:"Backend engineering",description:"Transaction boundaries, idempotency and historical snapshots in a restaurant POS.",project:"rice-and-kottu-hut-pos",source:"docs/PORTFOLIO_CASE_STUDY.md",sections:[
  {title:"Treat checkout as a business operation",paragraphs:["A checkout request should describe the items and tender, not dictate authoritative prices. Re-read the catalog on the server, validate quantities and the active staff role, and calculate the total before recording anything.","The Rice & Kottu Hut POS documents a single transactional order-and-tender write. If the write fails, partial order state must not be presented as a completed sale."]},
  {title:"Make retries safe",paragraphs:["A slow network or repeated button press can create duplicate orders unless the server recognizes the operation. A unique checkout token backed by a database constraint gives the application a durable identity for each attempt. The constraint, not a disabled client button alone, is the concurrency boundary.","A retry should return the original successful result when the request represents the same operation; incompatible reuse must be rejected. Test concurrent requests and failure between validation and persistence."]},
@@ -21,3 +22,7 @@ export const articles:Article[]=[
  {title:"Evaluate retrieval and agent behavior",paragraphs:["For a future RAG assistant, define a small evaluation set with expected answers, source evidence and cases where the system should abstain. Measure retrieval quality and groundedness separately from response style.","For agent workflows, constrain allowed tools, validate arguments and require human approval for consequential operations. Record reproducible evaluations and failures; a visual simulation is not evidence of live agent execution."]},
  {title:"Connect the learning to actual projects",paragraphs:["ServiceOps provides a useful operational domain for future AI experiments because the completed group project already models service requests and role-based workflows. The published group application does not implement AI Copilot or RAG. These ideas are proposed engineering directions, not completed features."]}]}
 ];
+
+export const articles:Article[]=[...originalArticles,...newArticles];
+export const featuredArticles=originalArticles;
+export function readingMinutes(a:Article){return Math.max(1,Math.ceil([a.title,a.description,...a.sections.flatMap(s=>[s.title,...s.paragraphs])].join(" ").trim().split(/\s+/).length/200));}

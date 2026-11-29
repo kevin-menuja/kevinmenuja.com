@@ -1,0 +1,57 @@
+name: Portfolio quality gates
+on:
+  push:
+    branches: [review/phase14-career-20261130]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      PORTFOLIO_AI_ENABLED: '0'
+      NEXT_PUBLIC_ENABLE_ANALYTICS: '0'
+      VERCEL_ENV: production
+      VERCEL_PROJECT_PRODUCTION_URL: portfolio.example.test
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.10.0'
+          cache: npm
+      - name: Scan committed source for secrets
+        run: |
+          GOBIN="$RUNNER_TEMP/bin" go install github.com/zricethezav/gitleaks/v8@v8.30.1
+          "$RUNNER_TEMP/bin/gitleaks" dir . --redact=100 --no-banner --exit-code=1
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - run: npm run check:release
+      - run: node scripts/check-github-freshness.mjs
+      - run: node scripts/check-local-smoke.mjs
+      - name: Production analytics consent (intercepted provider)
+        run: |
+          NEXT_PUBLIC_ENABLE_ANALYTICS=1 npm run build
+          node scripts/check-production-mode.mjs
+      - name: Preview robots and privacy
+        env:
+          VERCEL_ENV: preview
+          VERCEL_URL: portfolio-preview.example.test
+        run: |
+          npm run build
+          npm run test:e2e -- --grep 'environment-specific privacy settings and robots restrictions'
+          node scripts/check-local-smoke.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: quality-test-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7

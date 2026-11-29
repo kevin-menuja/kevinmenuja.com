@@ -1,5 +1,15 @@
 type Screenshot={src:string;alt:string;note:string;width:number;height:number};
 export const primaryDimensions:Record<string,[number,number]>={
+"tavriq-pos":[1280,800],
+"startek-nexus":[1280,800],
+"opspilot-ai":[1280,800],
+"kmc-event-management":[1280,800],
+"ecosprout-plant-nursery":[1280,800],
+"startek-corporate-website":[1280,800],
+"startek-socials":[1280,800],
+"kevinmenuja.com":[1280,800],
+"the-green-basket":[603, 538],
+"globetrek-adventures":[1100, 525],
   "rice-and-kottu-hut-pos": [
     1440,
     1000
@@ -26,6 +36,91 @@ export const primaryDimensions:Record<string,[number,number]>={
   ]
 };
 export const additionalScreenshots:Record<string,Screenshot[]>={
+"startek-print-hub-pos":[
+  {
+    "src": "/images/gallery/phase8/print-navigation.webp",
+    "alt": "Detail of the redacted Print Hub application navigation",
+    "note": "Detail crop of historical redacted screenshot, not a separate live screen",
+    "width": 270,
+    "height": 811
+  },
+  {
+    "src": "/images/gallery/phase8/print-overview.webp",
+    "alt": "Detail of redacted operational reporting cards",
+    "note": "Detail crop of historical redacted screenshot, financial values hidden",
+    "width": 1130,
+    "height": 535
+  }
+],
+"opspilot-ai":[
+  {
+    "src": "/images/gallery/phase8/ops-overview.webp",
+    "alt": "OpsPilot dashboard with seeded fictional tickets",
+    "note": "Actual local browser capture · rules-only mode",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "src": "/images/gallery/phase8/ops-copilot.webp",
+    "alt": "OpsPilot copilot interface and fallback response",
+    "note": "Actual local browser capture · no live LLM",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "src": "/images/gallery/phase8/ops-approval.webp",
+    "alt": "Pending synthetic resolution approval",
+    "note": "Actual local browser capture · local approval only",
+    "width": 1280,
+    "height": 800
+  }
+],
+"startek-nexus":[
+  {
+    "src": "/images/gallery/phase8/nexus-dashboard.webp",
+    "alt": "CRM dashboard with synthetic project and staff records",
+    "note": "Actual local browser capture · isolated QA schema",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "src": "/images/gallery/phase8/nexus-projects.webp",
+    "alt": "CRM projects workspace with a synthetic project",
+    "note": "Actual local browser capture · synthetic records",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "src": "/images/gallery/phase8/nexus-staff.webp",
+    "alt": "CRM staff workspace with synthetic staff",
+    "note": "Actual local browser capture · fictional identity",
+    "width": 1280,
+    "height": 800
+  }
+],
+"tavriq-pos":[
+  {
+    "src": "/images/gallery/phase8/tavriq-checkout.webp",
+    "alt": "Outlet POS with synthetic menu",
+    "note": "Actual local browser capture",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "src": "/images/gallery/phase8/tavriq-orders.webp",
+    "alt": "Tenant-scoped outlet order history",
+    "note": "Actual local browser capture · synthetic outlet",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "src": "/images/gallery/phase8/tavriq-menu.webp",
+    "alt": "Outlet menu administration",
+    "note": "Actual local browser capture · synthetic menu",
+    "width": 1280,
+    "height": 800
+  }
+],
   "rice-and-kottu-hut-pos": [
     {
       "src": "/images/gallery/rice-mobile.webp",
@@ -49,6 +144,27 @@ export const additionalScreenshots:Record<string,Screenshot[]>={
       "note": "Service history \u00b7 existing demonstration preview",
       "width": 800,
       "height": 555
+    },
+{
+        "src": "/images/gallery/phase8/serviceops-operations-dark.webp",
+        "alt": "ServiceOps dark operations preview",
+        "note": "Original checked-in group project preview · dark theme",
+        "width": 1280,
+        "height": 889
+    },
+    {
+        "src": "/images/gallery/phase8/serviceops-inventory-dark.webp",
+        "alt": "ServiceOps dark inventory preview",
+        "note": "Original checked-in group project preview · dark theme",
+        "width": 1280,
+        "height": 889
+    },
+    {
+        "src": "/images/gallery/phase8/serviceops-history-dark.webp",
+        "alt": "ServiceOps dark service history preview",
+        "note": "Original checked-in group project preview · dark theme",
+        "width": 1280,
+        "height": 889
     }
   ],
   "nwsdb-smart-water-billing-system": [

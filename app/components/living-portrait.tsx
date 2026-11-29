@@ -1,4 +1,6 @@
 "use client";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { Icon } from "./ui-icon";
 import {ResponsiveImage} from "./responsive-image";
 import {useEffect,useRef} from "react";
 
@@ -24,7 +26,7 @@ export function LivingPortrait(){
   }
  return <figure ref={figure} className="cinematic-portrait living-portrait" onPointerMove={move} onPointerLeave={reset}>
  <div className="portrait-glow" aria-hidden="true"/>
- <ResponsiveImage src="/images/kevin.webp" alt="Black-and-white studio portrait of Kevin Menuja" width={1024} height={1106} loading="eager" fetchPriority="high" className="portrait" sizes="(max-width: 760px) 90vw, 480px"/>
- <figcaption className="living-caption"><details className="intro-transcript"><summary>Introduction script</summary><p>Hello, I’m Kevin Menuja, an AI Powered Full-Stack Software Engineer and technology entrepreneur from Sri Lanka.</p><p>I’m passionate about building intelligent software solutions that solve real-world business problems.</p><p>My work combines full-stack development, modern technologies and AI-powered engineering.</p><p>Welcome to my portfolio. Explore my projects, discover my experience, and let’s build something meaningful together.</p></details></figcaption>
+ <ResponsiveImage src="/images/kevin.webp" alt="Black-and-white studio portrait of Kevin Menuja" width={1024} height={1106} loading="eager" fetchPriority="high" className="portrait" sizes="(max-width: 720px) 280px, (max-width: 1000px) 46vw, (max-width: 1100px) 46vw, 480px"/>
+ <figcaption className="living-caption"><details className="intro-transcript"><summary>Introduction script <Icon icon={ChevronDown} size="sm" className="details-expand"/><Icon icon={ChevronUp} size="sm" className="details-collapse"/></summary><p>Hello, I’m Kevin Menuja, an AI Powered Full-Stack Software Engineer and technology entrepreneur from Sri Lanka.</p><p>I’m passionate about building intelligent software solutions that solve real-world business problems.</p><p>My work combines full-stack development, modern technologies and AI-powered engineering.</p><p>Welcome to my portfolio. Explore my projects, discover my experience, and let’s build something meaningful together.</p></details></figcaption>
  </figure>;
 }

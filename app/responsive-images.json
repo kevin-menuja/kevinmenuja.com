@@ -1,4 +1,96 @@
 {
+  "/images/ecosprout.webp": [
+    {
+      "url": "/images/responsive/ecosprout-384.webp",
+      "width": 384
+    },
+    {
+      "url": "/images/responsive/ecosprout-512.webp",
+      "width": 512
+    },
+    {
+      "url": "/images/responsive/ecosprout-640.webp",
+      "width": 640
+    },
+    {
+      "url": "/images/responsive/ecosprout-800.webp",
+      "width": 800
+    },
+    {
+      "url": "/images/responsive/ecosprout-1024.webp",
+      "width": 1024
+    },
+    {
+      "url": "/images/ecosprout.webp",
+      "width": 1280
+    }
+  ],
+  "/images/globetrek.webp": [
+    {
+      "url": "/images/responsive/globetrek-384.webp",
+      "width": 384
+    },
+    {
+      "url": "/images/responsive/globetrek-512.webp",
+      "width": 512
+    },
+    {
+      "url": "/images/responsive/globetrek-640.webp",
+      "width": 640
+    },
+    {
+      "url": "/images/responsive/globetrek-800.webp",
+      "width": 800
+    },
+    {
+      "url": "/images/responsive/globetrek-1024.webp",
+      "width": 1024
+    },
+    {
+      "url": "/images/globetrek.webp",
+      "width": 1100
+    }
+  ],
+  "/images/green-basket.webp": [
+    {
+      "url": "/images/responsive/green-basket-384.webp",
+      "width": 384
+    },
+    {
+      "url": "/images/responsive/green-basket-512.webp",
+      "width": 512
+    },
+    {
+      "url": "/images/green-basket.webp",
+      "width": 603
+    }
+  ],
+  "/images/kevin-portfolio.webp": [
+    {
+      "url": "/images/responsive/kevin-portfolio-384.webp",
+      "width": 384
+    },
+    {
+      "url": "/images/responsive/kevin-portfolio-512.webp",
+      "width": 512
+    },
+    {
+      "url": "/images/responsive/kevin-portfolio-640.webp",
+      "width": 640
+    },
+    {
+      "url": "/images/responsive/kevin-portfolio-800.webp",
+      "width": 800
+    },
+    {
+      "url": "/images/responsive/kevin-portfolio-1024.webp",
+      "width": 1024
+    },
+    {
+      "url": "/images/kevin-portfolio.webp",
+      "width": 1280
+    }
+  ],
   "/images/kevin.webp": [
     {
       "url": "/images/responsive/kevin-256.webp",
@@ -25,6 +117,32 @@
       "width": 1024
     }
   ],
+  "/images/kmc-event-management.webp": [
+    {
+      "url": "/images/responsive/kmc-event-management-384.webp",
+      "width": 384
+    },
+    {
+      "url": "/images/responsive/kmc-event-management-512.webp",
+      "width": 512
+    },
+    {
+      "url": "/images/responsive/kmc-event-management-640.webp",
+      "width": 640
+    },
+    {
+      "url": "/images/responsive/kmc-event-management-800.webp",
+      "width": 800
+    },
+    {
+      "url": "/images/responsive/kmc-event-management-1024.webp",
+      "width": 1024
+    },
+    {
+      "url": "/images/kmc-event-management.webp",
+      "width": 1280
+    }
+  ],
   "/images/nwsdb.webp": [
     {
       "url": "/images/responsive/nwsdb-384.webp",
@@ -45,6 +163,32 @@
     {
       "url": "/images/nwsdb.webp",
       "width": 1000
+    }
+  ],
+  "/images/opspilot-ai.webp": [
+    {
+      "url": "/images/responsive/opspilot-ai-384.webp",
+      "width": 384
+    },
+    {
+      "url": "/images/responsive/opspilot-ai-512.webp",
+      "width": 512
+    },
+    {
+      "url": "/images/responsive/opspilot-ai-640.webp",
+      "width": 640
+    },
+    {
+      "url": "/images/responsive/opspilot-ai-800.webp",
+      "width": 800
+    },
+    {
+      "url": "/images/responsive/opspilot-ai-1024.webp",
+      "width": 1024
+    },
+    {
+      "url": "/images/opspilot-ai.webp",
+      "width": 1280
     }
   ],
   "/images/printxpress.webp": [
@@ -109,6 +253,58 @@
       "width": 1280
     }
   ],
+  "/images/startek-corporate.webp": [
+    {
+      "url": "/images/responsive/startek-corporate-384.webp",
+      "width": 384
+    },
+    {
+      "url": "/images/responsive/startek-corporate-512.webp",
+      "width": 512
+    },
+    {
+      "url": "/images/responsive/startek-corporate-640.webp",
+      "width": 640
+    },
+    {
+      "url": "/images/responsive/startek-corporate-800.webp",
+      "width": 800
+    },
+    {
+      "url": "/images/responsive/startek-corporate-1024.webp",
+      "width": 1024
+    },
+    {
+      "url": "/images/startek-corporate.webp",
+      "width": 1280
+    }
+  ],
+  "/images/startek-nexus.webp": [
+    {
+      "url": "/images/responsive/startek-nexus-384.webp",
+      "width": 384
+    },
+    {
+      "url": "/images/responsive/startek-nexus-512.webp",
+      "width": 512
+    },
+    {
+      "url": "/images/responsive/startek-nexus-640.webp",
+      "width": 640
+    },
+    {
+      "url": "/images/responsive/startek-nexus-800.webp",
+      "width": 800
+    },
+    {
+      "url": "/images/responsive/startek-nexus-1024.webp",
+      "width": 1024
+    },
+    {
+      "url": "/images/startek-nexus.webp",
+      "width": 1280
+    }
+  ],
   "/images/startek-print-hub-pos.webp": [
     {
       "url": "/images/responsive/startek-print-hub-pos-384.webp",
@@ -135,6 +331,32 @@
       "width": 1440
     }
   ],
+  "/images/startek-socials.webp": [
+    {
+      "url": "/images/responsive/startek-socials-384.webp",
+      "width": 384
+    },
+    {
+      "url": "/images/responsive/startek-socials-512.webp",
+      "width": 512
+    },
+    {
+      "url": "/images/responsive/startek-socials-640.webp",
+      "width": 640
+    },
+    {
+      "url": "/images/responsive/startek-socials-800.webp",
+      "width": 800
+    },
+    {
+      "url": "/images/responsive/startek-socials-1024.webp",
+      "width": 1024
+    },
+    {
+      "url": "/images/startek-socials.webp",
+      "width": 1280
+    }
+  ],
   "/images/swiftdrive.webp": [
     {
       "url": "/images/responsive/swiftdrive-384.webp",
@@ -159,6 +381,32 @@
     {
       "url": "/images/swiftdrive.webp",
       "width": 1440
+    }
+  ],
+  "/images/tavriq-pos.webp": [
+    {
+      "url": "/images/responsive/tavriq-pos-384.webp",
+      "width": 384
+    },
+    {
+      "url": "/images/responsive/tavriq-pos-512.webp",
+      "width": 512
+    },
+    {
+      "url": "/images/responsive/tavriq-pos-640.webp",
+      "width": 640
+    },
+    {
+      "url": "/images/responsive/tavriq-pos-800.webp",
+      "width": 800
+    },
+    {
+      "url": "/images/responsive/tavriq-pos-1024.webp",
+      "width": 1024
+    },
+    {
+      "url": "/images/tavriq-pos.webp",
+      "width": 1280
     }
   ]
 }

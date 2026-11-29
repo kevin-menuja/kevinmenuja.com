@@ -9,3 +9,6 @@ next-env.d.ts
 .DS_Store
 playwright-report/
 test-results/
+
+# Local audit evidence, raw captures and logs (not public assets)
+artifacts/

@@ -1,4 +1,6 @@
 "use client";
+import { Sun, Moon } from "lucide-react";
+import { Icon } from "./ui-icon";
 import {useSyncExternalStore} from "react";
 const event="km-theme-change";
 let current:"dark"|"light"="dark";
@@ -11,5 +13,5 @@ function subscribe(fn:()=>void){
 export function ThemeToggle(){
  const theme=useSyncExternalStore(subscribe,read,()=>"dark");
  return <button type="button" className="theme-toggle" aria-label={theme==="dark"?"Switch to light mode":"Switch to dark mode"} onClick={()=>{current=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=current;try{localStorage.setItem("km-theme",current);}catch{}window.dispatchEvent(new Event(event));}}>
- <span aria-hidden="true">{theme==="dark"?"☀":"☾"}</span><span>{theme==="dark"?"Light":"Dark"}</span></button>;
+ <Icon icon={theme==="dark"?Sun:Moon}/><span>{theme==="dark"?"Light":"Dark"}</span></button>;
 }

@@ -1,13 +1,18 @@
 "use client";
+import { ArrowUpRight, ArrowRight, Menu, X } from "lucide-react";
+import { Icon } from "./ui-icon";
 
 import Link from "next/link";
+import {usePathname} from "next/navigation";
 import {profile} from "../profile";
 import {SoundToggle} from "./site-audio";
 import {ThemeToggle} from "./theme-toggle";
 import {useEffect, useRef, useState} from "react";
 
 const links = [
-  {label:"Work", href:"/#work"},
+  {label:"Work", href:"/work"},
+  {label:"Lab", href:"/lab"},
+  {label:"AI", href:"/assistant"},
   {label:"About", href:"/#about"},
   {label:"Experience", href:"/#experience"},
   {label:"Expertise", href:"/#skills"},
@@ -16,6 +21,7 @@ const links = [
 ];
 
 export function SiteNav(){
+  const pathname=usePathname();
   const [open,setOpen]=useState(false);
   const toggle=useRef<HTMLButtonElement>(null);
   const header=useRef<HTMLElement>(null);
@@ -47,17 +53,17 @@ export function SiteNav(){
         <span className="brand-name">Kevin Menuja<span className="brand-role" title={profile.title}>{profile.title}</span></span>
       </Link>
       <div className="navlinks">
-        {links.map(l=><Link prefetch={false} key={l.href} href={l.href}>{l.label}</Link>)}
+        {links.map(l=><Link prefetch={false} key={l.href} href={l.href} aria-current={pathname===l.href?"page":undefined}>{l.label}</Link>)}
       </div>
-      <Link prefetch={false} className="contact-nav" href="/#contact">Let’s connect <span aria-hidden="true">↗</span></Link>
+      <Link prefetch={false} className="contact-nav" href="/#contact">Let’s connect <Icon icon={ArrowUpRight} size="sm"/></Link>
       <SoundToggle/><ThemeToggle/>
       <button className="nav-toggle" ref={toggle} type="button" aria-expanded={open} aria-controls="mobile-nav" aria-label={open?"Close navigation":"Open navigation menu"} onClick={()=>setOpen(v=>!v)}>
-        <span aria-hidden="true">{open?"×":"☰"}</span><span>{open?"Close":"Menu"}</span>
+        <Icon icon={open?X:Menu}/><span>{open?"Close":"Menu"}</span>
       </button>
     </nav>
     <nav id="mobile-nav" className="mobile-nav shell" aria-label="Mobile navigation" hidden={!open}>
-      {links.map(l=><Link prefetch={false} key={l.href} href={l.href} onClick={()=>setOpen(false)}>{l.label}<span aria-hidden="true">↗</span></Link>)}
-      <Link prefetch={false} href="/#contact" onClick={()=>setOpen(false)}>Contact<span aria-hidden="true">↗</span></Link>
+      {links.map(l=><Link prefetch={false} key={l.href} href={l.href} aria-current={pathname===l.href?"page":undefined} onClick={()=>setOpen(false)}>{l.label}<Icon icon={ArrowRight} size="sm"/></Link>)}
+      <Link prefetch={false} href="/#contact" onClick={()=>setOpen(false)}>Contact<Icon icon={ArrowRight} size="sm"/></Link>
     </nav>
   </header>;
 }

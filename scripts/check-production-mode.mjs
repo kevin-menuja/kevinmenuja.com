@@ -1,5 +1,6 @@
 // Run against a locally built production-mode site with a fictional hostname.
 // The telemetry scripts are intercepted; no events are sent to a real provider.
+import {projects} from "../app/projects.ts";
 import {chromium} from "playwright";
 import {spawn} from "node:child_process";
 import assert from "node:assert/strict";
@@ -14,9 +15,10 @@ try{
  assert(!home.includes('content="noindex'),"Unexpected production noindex");
  assert(home.includes("https://portfolio.example.test"));
  const sitemap=await (await fetch(url+"/sitemap.xml")).text();
- assert.equal((sitemap.match(/<loc>/g)||[]).length,14);
+ assert.equal((sitemap.match(/<loc>/g)||[]).length,projects.length+17);
  assert(sitemap.includes("https://portfolio.example.test/insights/ai-assisted-engineering"));
  assert(sitemap.includes("https://portfolio.example.test/resume"));
+ assert(sitemap.includes("https://portfolio.example.test/lab"));
  const robots=await (await fetch(url+"/robots.txt")).text();
  assert(robots.includes("Allow: /"));
  assert(robots.includes("https://portfolio.example.test/sitemap.xml"));
@@ -42,5 +44,5 @@ try{
  await page.getByRole("button",{name:"Allow optional analytics"}).waitFor();
  assert.equal(await page.evaluate(()=>localStorage.getItem("km-analytics")),"off");
  assert.deepEqual(errors,[]);
- console.log("PRODUCTION_MODE_PASS: indexing, 14 sitemap URLs, consent opt-in and withdrawal; telemetry intercepted");
+ console.log("PRODUCTION_MODE_PASS: indexing, complete sitemap, consent opt-in and withdrawal; telemetry intercepted");
 }finally{await browser?.close();proc.kill("SIGTERM");}

@@ -13,6 +13,7 @@ try{
    // Isolated Chromium test explicitly permits autoplay; no visitor browser setting is changed.
    browser=await type.launch({headless:true,...(name==="Chromium"?{args:["--autoplay-policy=no-user-gesture-required"]}:{})});
    const page=await browser.newPage({viewport:{width:1440,height:900}});
+   await page.addInitScript(()=>localStorage.setItem("km-site-audio","off"));
    await page.goto(url);
    const audio=page.locator("#site-audio");
    await page.waitForFunction(()=>document.querySelector("#site-audio")?.duration>26,{},{timeout:10000});
@@ -30,6 +31,11 @@ try{
    await page.waitForFunction(()=>{const a=document.querySelector("#site-audio");return a?.currentTime<3&&!a.paused;},{},{timeout:10000});
    await page.getByRole("button",{name:"Mute website audio"}).click();
    assert(await audio.evaluate(a=>a.paused));
+   if(name==="Chromium"){
+    await page.reload();
+    await page.waitForFunction(()=>{const a=document.querySelector("#site-audio");return a?.src.endsWith("ambient.m4a")&&!a.paused&&!a.muted&&a.currentTime>0;},{},{timeout:10000});
+    console.log("Chromium: full reload resumes audible music despite previous mute");
+   }
    console.log(name+": voice, transition, actual music loop, mute PASS");
   }finally{await browser?.close();}
  }
