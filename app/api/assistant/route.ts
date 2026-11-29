@@ -2,7 +2,7 @@ import {readBoundedJson} from "../../security/request-body";
 import {requestContext} from "../../security/telemetry";
 import {retrieve,abstention,type Passage} from "../../assistant/knowledge";
 import {limits,validOrigin} from "../../assistant/controls";
-import {admitVisitor} from "../../assistant/admission";
+import {admitVisitor,type AdmissionFailure} from "../../assistant/admission";
 import {chooseWithModel} from "../../assistant/provider";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
@@ -10,8 +10,8 @@ const headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 export const maxDuration=20;
 export async function POST(request:Request){
  const context=requestContext(process.env);
- const fail=(status:number,error:string,outcome:Parameters<typeof context.finish>[1],cookie="")=>{
-  context.finish(status,outcome);
+ const fail=(status:number,error:string,outcome:Parameters<typeof context.finish>[1],cookie="",admissionFailure?:AdmissionFailure)=>{
+  context.finish(status,outcome,"none",admissionFailure);
   return Response.json({error},{status,headers:{...headers,"X-Request-Id":context.id,...(cookie?{"Set-Cookie":cookie}:{}),...(status===429?{"Retry-After":"60"}:status===503?{"Retry-After":"30"}:{})}});
  };
  try{
@@ -23,7 +23,7 @@ export async function POST(request:Request){
  if(!data||typeof data!=="object"||Array.isArray(data)||Object.keys(data).some(k=>!["question","ai"].includes(k))||typeof data.question!=="string"||!data.question.trim()||data.question.length>limits.question||typeof data.ai!=="boolean")return fail(400,"Enter a question of 1–400 characters.","invalid_body");
  const admission=await admitVisitor(request,process.env);
  if(admission.status===429)return fail(429,"Your request limit has been reached. Try again in a minute.","rate_limit",admission.cookie);
- if(admission.status!==200)return fail(503,"The assistant is temporarily unavailable. You can still browse Work and CV.","admission_unavailable",admission.cookie);
+ if(admission.status===503)return fail(503,"The assistant is temporarily unavailable. You can still browse Work and CV.","admission_unavailable",admission.cookie,admission.failure);
  const question=data.question.trim();
  const candidates=retrieve(question);
  const model=data.ai&&candidates.length?await chooseWithModel(question,candidates,process.env,fetch,request.signal):null;

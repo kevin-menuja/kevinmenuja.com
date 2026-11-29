@@ -29,3 +29,36 @@ test("recruitment knowledge preserves employment focus and abstains from commerc
  assert.match(knowledge.find(p=>p.id==="opportunities").text,/remote software engineering employment/);
  for(const q of ["Can I hire Kevin for my project?","How can I request a quote?","Does Kevin offer freelance services?"]) assert.deepEqual(retrieve(q),[]);
 });
+
+test("hosted admission diagnostics distinguish missing or invalid config and trusted identity",async()=>{
+ const env={...fixture,VERCEL:"1",PORTFOLIO_ADMISSION_SECRET:"a".repeat(32)};
+ const req=new Request("https://preview.vercel.app/api/assistant",{headers:{origin:"https://preview.vercel.app","x-vercel-forwarded-for":"203.0.113.10"}});
+ const never=async()=>{assert.fail("invalid configuration must not contact Redis");};
+ for(const [patch,failure] of [
+  [{PORTFOLIO_REDIS_URL:undefined},"redis_url_missing"],
+  [{PORTFOLIO_REDIS_TOKEN:undefined},"redis_token_missing"],
+  [{PORTFOLIO_ADMISSION_SECRET:undefined},"admission_secret_missing"],
+  [{PORTFOLIO_ADMISSION_SECRET:"short"},"admission_secret_short"],
+  [{PORTFOLIO_REDIS_URL:"https://test.upstash.io/path"},"redis_url_invalid"],
+  [{PORTFOLIO_REDIS_URL:"https://test.upstash.io "},"redis_url_invalid"],
+  [{PORTFOLIO_REDIS_TOKEN:"invalid token"},"redis_token_invalid"]
+ ]){const result=await admitVisitor(req,{...env,...patch},never);assert.equal(result.status,503);assert.equal(result.failure,failure);}
+ for(const [header,failure] of [[undefined,"platform_ip_missing"],["203.0.113.10, 203.0.113.11","platform_ip_invalid"]]){
+  const headers={origin:"https://preview.vercel.app","x-forwarded-for":"203.0.113.10"};if(header)headers["x-vercel-forwarded-for"]=header;
+  const result=await admitVisitor(new Request(req.url,{headers}),env,never);assert.deepEqual(result,{status:503,cookie:"",failure});
+ }
+});
+test("hosted Redis diagnostics classify bounded failures without returning provider content",async()=>{
+ const env={...fixture,VERCEL:"1",PORTFOLIO_ADMISSION_SECRET:"a".repeat(32)};
+ const req=new Request("https://preview.vercel.app/api/assistant",{headers:{origin:"https://preview.vercel.app","x-vercel-forwarded-for":"203.0.113.10"}});
+ for(const [fetcher,failure] of [
+  [async()=>new Response("synthetic private response",{status:401}),"redis_auth"],
+  [async()=>new Response("synthetic private response",{status:403}),"redis_auth"],
+  [async()=>new Response("synthetic private response",{status:429}),"redis_http_rate_limit"],
+  [async()=>new Response("synthetic private response",{status:500}),"redis_http_error"],
+  [async()=>new Response("synthetic private response"),"redis_response_invalid"],
+  [async()=>Response.json({error:"synthetic private response",result:1}),"redis_result_invalid"],
+  [async()=>Response.json({result:"1"}),"redis_result_invalid"],
+  [async()=>{throw Error("synthetic private response");},"redis_transport"]
+ ]){const r=await admitVisitor(req,env,fetcher);assert.equal(r.status,503);assert.equal(r.failure,failure);assert(!JSON.stringify(r).includes("synthetic private response"));}
+});

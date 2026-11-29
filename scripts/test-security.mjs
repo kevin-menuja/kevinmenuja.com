@@ -38,3 +38,14 @@ test("hosted mode rejects loopback origin even if Host matches",()=>{
  assert(!validOrigin("http://localhost:3000","localhost:3000",null,{VERCEL:"1"}));
  assert(validOrigin("https://kevinmenuja.com","kevinmenuja.com","same-origin",{VERCEL:"1",VERCEL_PROJECT_PRODUCTION_URL:"kevinmenuja.com"}));
 });
+
+test("admission telemetry permits only fixed failure categories and never echoes arbitrary values",()=>{
+ const logs=[];const emit=(status,outcome,reason)=>requestContext({VERCEL:"1"},s=>logs.push(JSON.parse(s))).finish(status,outcome,"none",reason);
+ emit(503,"admission_unavailable","redis_auth");
+ emit(503,"admission_unavailable","synthetic private value");
+ emit(200,"success","redis_auth");
+ assert.equal(logs[0].admissionFailure,"redis_auth");
+ assert.equal(logs[1].admissionFailure,undefined);
+ assert.equal(logs[2].admissionFailure,undefined);
+ assert(!JSON.stringify(logs).includes("synthetic private value"));
+});
