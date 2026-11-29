@@ -16,14 +16,15 @@ try{
    await page.addInitScript(()=>localStorage.setItem("km-site-audio","off"));
    await page.goto(url);
    const audio=page.locator("#site-audio");
-   await page.waitForFunction(()=>document.querySelector("#site-audio")?.duration>26,{},{timeout:10000});
+   // A blocked browser may not load metadata until the manual play gesture.
+   await page.waitForFunction(()=>{const a=document.querySelector("#site-audio");return a&&!a.muted;},{},{timeout:10000});
    if(name==="Chromium"){
     await page.waitForFunction(()=>document.querySelector("#site-audio")?.currentTime>0,{},{timeout:10000});
     console.log("Chromium: actual audible-autoplay-permitted playback starts without click");
    }else if(await audio.evaluate(a=>a.paused)){
     await page.getByRole("button",{name:"Enable website audio"}).click();
    }
-   await page.waitForFunction(()=>document.querySelector("#site-audio")?.currentTime>0,{},{timeout:10000});
+   await page.waitForFunction(()=>{const a=document.querySelector("#site-audio");return a?.duration>26&&a.currentTime>0;},{},{timeout:10000});
    await audio.evaluate(a=>{a.currentTime=a.duration-.3;});
    await page.waitForFunction(()=>{const a=document.querySelector("#site-audio");return a?.src.endsWith("ambient.m4a")&&a.duration>59;},{},{timeout:10000});
    await page.waitForFunction(()=>{const a=document.querySelector("#site-audio");return a?.loop&&a.currentTime>0&&!a.paused;},{},{timeout:10000});

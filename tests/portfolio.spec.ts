@@ -362,10 +362,24 @@ test("site audio plays voice then loops music, persists across client navigation
  const music=await request.get("/audio/ambient.m4a");
  expect(music.status()).toBe(200);
  expect((await music.body()).length).toBeGreaterThan(200000);
+ // Deterministically simulate the browser rejecting the first autoplay attempt per document.
+ await page.addInitScript(()=>{
+  const original=HTMLMediaElement.prototype.play;
+  Object.defineProperty(HTMLMediaElement.prototype,"play",{configurable:true,value:function(this:HTMLMediaElement){
+   if(this.id==="site-audio"&&!this.dataset.autoplayAttempt){
+    this.dataset.autoplayAttempt="yes";
+    this.dataset.autoplayMuted=String(this.muted);
+    return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));
+   }
+   return original.call(this);
+  }});
+ });
  await page.setViewportSize({width:1440,height:900});
  await page.goto("/");
  const audio=page.locator("#site-audio");
  await expect(audio).toHaveAttribute("src","/audio/introduction.mp3");
+ await expect(audio).toHaveAttribute("data-autoplay-attempt","yes");
+ await expect(audio).toHaveAttribute("data-autoplay-muted","false");
  await page.getByRole("button",{name:"Enable website audio"}).click();
  await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.duration)).toBeGreaterThan(26);
  await expect(page.getByRole("button",{name:"Mute website audio"})).toBeVisible();
@@ -391,20 +405,37 @@ test("site audio plays voice then loops music, persists across client navigation
  await expect(audio).toHaveAttribute("data-persistence","yes");
  await page.reload();
  await expect(audio).toHaveAttribute("src","/audio/ambient.m4a");
+ await expect(audio).toHaveAttribute("data-autoplay-attempt","yes");
+ await expect(audio).toHaveAttribute("data-autoplay-muted","false");
  expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
-
+ await page.getByRole("button",{name:"Enable website audio"}).click();
+ await expect(page.getByRole("button",{name:"Mute website audio"})).toBeVisible();
 });
 
-test("site audio is opt-in and respects stored mute",async({page})=>{
+test("site audio attempts unmuted autoplay on every full visit despite legacy mute",async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
  await page.addInitScript(()=>{
   localStorage.setItem("km-site-audio","off");
-  const original=HTMLMediaElement.prototype.play;
-  Object.defineProperty(HTMLMediaElement.prototype,"play",{configurable:true,value:function(this:HTMLMediaElement){this.dataset.autoplayAttempt="yes";return original.call(this);}});
+  Object.defineProperty(HTMLMediaElement.prototype,"play",{configurable:true,value:function(this:HTMLMediaElement){
+   this.dataset.autoplayAttempt=String(Number(this.dataset.autoplayAttempt||0)+1);
+   this.dataset.autoplayMuted=String(this.muted);
+   return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));
+  }});
  });
  await page.goto("/resume");
+ const audio=page.locator("#site-audio");
+ await expect(audio).toHaveAttribute("src","/audio/introduction.mp3");
+ await expect(audio).toHaveAttribute("data-autoplay-attempt","1");
+ await expect(audio).toHaveAttribute("data-autoplay-muted","false");
  await expect(page.getByRole("button",{name:"Enable website audio"})).toBeVisible();
- expect(await page.locator("#site-audio").getAttribute("data-autoplay-attempt")).toBeNull();
- expect(await page.locator("#site-audio").evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+ await page.locator(".navlinks").getByRole("link",{name:"Insights",exact:true}).click();
+ await expect(page).toHaveURL(/\/insights$/);
+ await expect(audio).toHaveAttribute("data-autoplay-attempt","1");
+ await page.reload();
+ await expect(audio).toHaveAttribute("data-autoplay-attempt","1");
+ await expect(audio).toHaveAttribute("data-autoplay-muted","false");
+ await expect(audio).toHaveAttribute("src","/audio/introduction.mp3");
 });
 
 test("expanded project catalog, archive and secure external navigation",async({page,context,request})=>{
