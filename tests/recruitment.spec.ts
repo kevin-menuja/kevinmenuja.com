@@ -2,6 +2,7 @@ import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {featuredProjects,projectRepository} from "../app/projects";
 import cv from "../app/resume-data.json";
+import siteConfig from "../app/site-config.json";
 
 test("recruitment evidence matches flagship order and public-source boundaries",async({page,request})=>{
  await page.goto("/resume");
@@ -24,7 +25,7 @@ test("both CV downloads and social preview metadata are served",async({page,requ
  await page.goto("/resume");
  const txt=await request.get("/downloads/Kevin-Menuja-CV.txt");
  expect(txt.status()).toBe(200);expect(txt.headers()["content-type"]).toContain("text/plain");
- const content=await txt.text();for(const p of cv.projects){expect(content).toContain(p.name);expect(content).toContain("https://kevinmenuja.com/projects/"+p.slug);}
+ const content=await txt.text();for(const p of cv.projects){expect(content).toContain(p.name);expect(content).toContain(siteConfig.publicOrigin+"/projects/"+p.slug);}
  expect(content).toContain("Developing expertise");expect(content).toContain("Completed five-person academic group project");
  const promise=page.waitForEvent("download");await page.getByRole("link",{name:"Plain text CV"}).click();expect((await promise).suggestedFilename()).toBe("Kevin-Menuja-CV.txt");
  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content",/\/images\/recruitment-og\.png$/);

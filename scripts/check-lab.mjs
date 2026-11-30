@@ -46,6 +46,6 @@ try{
   }finally{await browser.close();}
  }
  const xml=await (await fetch(origin+"/sitemap.xml")).text();
- assert(xml.includes("https://kevinmenuja.com/lab"));assert.equal((xml.match(/<loc>/g)||[]).length,32);
+ assert(xml.includes(("https://"+(process.env.VERCEL_PROJECT_PRODUCTION_URL||"kevinmenuja-portfolio.vercel.app"))+"/lab"));assert.equal((xml.match(/<loc>/g)||[]).length,32);
  console.log(JSON.stringify(report));
 }finally{await writeFile(out+"/browser-verification.json",JSON.stringify(report,null,2));}

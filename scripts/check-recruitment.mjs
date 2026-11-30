@@ -40,8 +40,8 @@ try{
   }finally{await b.close()}
  }
  const html=await(await fetch(origin+"/resume")).text();
- assert(html.includes("https://kevinmenuja.com/resume"));assert(html.includes("https://kevinmenuja.com/images/recruitment-og.png"));
+ assert(html.includes(("https://"+(process.env.VERCEL_PROJECT_PRODUCTION_URL||"kevinmenuja-portfolio.vercel.app"))+"/resume"));assert(html.includes(("https://"+(process.env.VERCEL_PROJECT_PRODUCTION_URL||"kevinmenuja-portfolio.vercel.app"))+"/images/recruitment-og.png"));
  assert(!html.includes('content="noindex'));
- const xml=await(await fetch(origin+"/sitemap.xml")).text();assert(xml.includes("https://kevinmenuja.com/resume"));assert.equal((xml.match(/<loc>/g)||[]).length,32);
+ const xml=await(await fetch(origin+"/sitemap.xml")).text();assert(xml.includes(("https://"+(process.env.VERCEL_PROJECT_PRODUCTION_URL||"kevinmenuja-portfolio.vercel.app"))+"/resume"));assert.equal((xml.match(/<loc>/g)||[]).length,32);
  console.log(JSON.stringify(report));
 }finally{await writeFile(out+"/browser-verification.json",JSON.stringify(report,null,2))}

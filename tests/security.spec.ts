@@ -20,3 +20,22 @@ test("retired assistant has no public page or API and sets no admission cookie",
  await page.goto("/privacy");
  await expect(page.getByRole("heading",{name:"Portfolio assistant",exact:true})).toHaveCount(0);
 });
+
+test("canonical URLs and structured data agree for metadata routes",async({page})=>{
+ for(const route of ["/","/work","/insights/grounded-retrieval-assistants"]){
+  await page.goto(route);
+  const canonical=await page.locator('link[rel="canonical"]').getAttribute("href");
+  expect(canonical).toBeTruthy();
+  const expected=new URL(canonical!).origin;
+  const raw=await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(raw.length).toBeGreaterThan(0);
+  for(const text of raw){
+   const data=JSON.parse(text);
+   if(data.url)expect(new URL(data.url).origin).toBe(expected);
+   if(data.mainEntityOfPage)expect(new URL(data.mainEntityOfPage).origin).toBe(expected);
+   if(data.author?.url)expect(new URL(data.author.url).origin).toBe(expected);
+   if(data.mainEntity?.url)expect(new URL(data.mainEntity.url).origin).toBe(expected);
+   for(const item of data.mainEntity?.itemListElement||[])expect(new URL(item.url).origin).toBe(expected);
+  }
+ }
+});
