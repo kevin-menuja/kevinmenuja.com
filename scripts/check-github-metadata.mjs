@@ -42,6 +42,6 @@ try{
    assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);result.engines.push(name);console.log(name+" passed");
   }finally{await browser.close();}
  }
- const xml=await(await fetch(origin+"/sitemap.xml")).text();assert.equal((xml.match(/<loc>/g)||[]).length,33);
+ const xml=await(await fetch(origin+"/sitemap.xml")).text();assert.equal((xml.match(/<loc>/g)||[]).length,32);
  console.log(JSON.stringify(result));
 }finally{await writeFile(out+"/browser-verification.json",JSON.stringify(result,null,2))}

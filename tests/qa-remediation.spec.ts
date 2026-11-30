@@ -46,28 +46,3 @@ test("branded 404 and mobile recruitment action visible before portrait",async({
  const cta=page.getByRole("link",{name:"View CV",exact:true});await expect(cta).toBeInViewport();
  expect((await cta.boundingBox())!.y).toBeLessThan((await page.locator(".portrait").boundingBox())!.y);
 });
-test("assistant separate visitor cookies isolate quota and preserve factual retrieval",async({playwright,baseURL})=>{
- const origin=new URL(baseURL!).origin,headers={origin,"content-type":"application/json"};
- // Admission uses fixed UTC minute windows. A burst straddling the boundary
- // cannot prove exhaustion of one window. Retry only a measured rollover.
- for(let attempt=0;attempt<2;attempt++){
-  const remaining=60000-Date.now()%60000;
-  if(remaining<5000)await new Promise(resolve=>setTimeout(resolve,remaining+100));
-  const a=await playwright.request.newContext({baseURL,extraHTTPHeaders:headers}),b=await playwright.request.newContext({baseURL,extraHTTPHeaders:headers});
-  try{
-   const minute=Math.floor(Date.now()/60000);
-   for(let i=0;i<20;i++){const r=await a.post("/api/assistant",{data:{question:"Who is Kevin?",ai:false}});expect(r.status()).toBe(200);}
-   const exhausted=await a.post("/api/assistant",{data:{question:"Who is Kevin?",ai:false}});
-   if(Math.floor(Date.now()/60000)!==minute){
-    expect(attempt,"Quota burst crossed two fixed-minute windows").toBe(0);
-    continue;
-   }
-   expect(exhausted.status()).toBe(429);
-   for(const [question,expected] of [["Where is Kevin based?","Sri Lanka"],["What is his email address?","kevinmenuja11@gmail.com"],["What is Tavriq's monthly subscription price?","don't have enough"]]){
-    const r=await b.post("/api/assistant",{data:{question,ai:false}});expect(r.status()).toBe(200);expect(await r.text()).toContain(expected);
-   }
-   return;
-  }finally{await a.dispose();await b.dispose();}
- }
- throw new Error("Could not verify quota in a single fixed-minute window");
-});

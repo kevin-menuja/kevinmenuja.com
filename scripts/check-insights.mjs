@@ -53,7 +53,7 @@ try {
   }finally{await browser.close();}
  }
  const xml=await(await fetch(origin+"/sitemap.xml")).text();
- assert.equal((xml.match(/<loc>/g)||[]).length,33);
+ assert.equal((xml.match(/<loc>/g)||[]).length,32);
  for(const a of articles)assert(xml.includes("https://kevinmenuja.com/insights/"+a.slug));
  console.log(JSON.stringify(result));
 }finally{await writeFile(out+"/browser-verification.json",JSON.stringify(result,null,2));}

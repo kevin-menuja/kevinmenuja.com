@@ -15,7 +15,7 @@ try{
  assert(!home.includes('content="noindex'),"Unexpected production noindex");
  assert(home.includes("https://portfolio.example.test"));
  const sitemap=await (await fetch(url+"/sitemap.xml")).text();
- assert.equal((sitemap.match(/<loc>/g)||[]).length,projects.length+17);
+ assert.equal((sitemap.match(/<loc>/g)||[]).length,projects.length+16);
  assert(sitemap.includes("https://portfolio.example.test/insights/ai-assisted-engineering"));
  assert(sitemap.includes("https://portfolio.example.test/resume"));
  assert(sitemap.includes("https://portfolio.example.test/lab"));

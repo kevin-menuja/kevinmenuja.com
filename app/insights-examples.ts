@@ -24,7 +24,7 @@ ORDER BY issued_at, id;`,caption:"The cutoff is an authorized server-supplied pa
  "ai-assisted-engineering":{language:"Shell",code:`git diff --check
 npm run lint
 npm run typecheck
-npm run test:assistant
+npm run test:security
 npm run test:e2e`,caption:"Example review checklist for this portfolio. Build first if browser tests use the production server; these checks do not deploy.",steps:["Bounded change request","Review source diff","Execute acceptance checks","Human release decision"]},
  "multi-tenant-saas-boundaries":{language:"JavaScript",code:`function canAccess(scope, outlet, action) {
   return scope.active === true &&
@@ -55,7 +55,7 @@ npm run lint
 npm run build
 npm run typecheck
 npm run test:lab
-npm run test:assistant
+npm run test:security
 npm run test:e2e
 # Deployment requires a separate approval.`,caption:"Illustrative fail-fast local gate using the existing commands. It does not deploy or establish production acceptance.",steps:["Pinned source revision","Build and automated checks","Environment acceptance","Explicit release approval"]},
  "backup-restore-acceptance":{language:"JavaScript",code:`function mayRehearse(manifest, target) {

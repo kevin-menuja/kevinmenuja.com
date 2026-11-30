@@ -42,6 +42,6 @@ try{
  const html=await(await fetch(origin+"/resume")).text();
  assert(html.includes("https://kevinmenuja.com/resume"));assert(html.includes("https://kevinmenuja.com/images/recruitment-og.png"));
  assert(!html.includes('content="noindex'));
- const xml=await(await fetch(origin+"/sitemap.xml")).text();assert(xml.includes("https://kevinmenuja.com/resume"));assert.equal((xml.match(/<loc>/g)||[]).length,33);
+ const xml=await(await fetch(origin+"/sitemap.xml")).text();assert(xml.includes("https://kevinmenuja.com/resume"));assert.equal((xml.match(/<loc>/g)||[]).length,32);
  console.log(JSON.stringify(report));
 }finally{await writeFile(out+"/browser-verification.json",JSON.stringify(report,null,2))}

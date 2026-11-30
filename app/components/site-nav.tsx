@@ -12,7 +12,6 @@ import {useEffect, useRef, useState} from "react";
 const links = [
   {label:"Work", href:"/work"},
   {label:"Lab", href:"/lab"},
-  {label:"AI", href:"/assistant"},
   {label:"About", href:"/#about"},
   {label:"Experience", href:"/#experience"},
   {label:"Expertise", href:"/#skills"},

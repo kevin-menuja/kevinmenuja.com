@@ -905,40 +905,6 @@ html.motion-disabled .lab-progress span{transition:none;}
 .recruiter-privacy{display:flex;align-items:flex-start;gap:8px;}
 @media(max-width:720px){.recruiter-facts{grid-template-columns:repeat(2,minmax(0,1fr));}.recruiter-facts article{padding:12px;}.recruiter-evidence{grid-template-columns:1fr;}}
 
-/* Phase 11 — route-local assistant; no third-party widget or global hydration. */
-.assistant-page{max-width:1040px;}
-.assistant-page .case-head .eyebrow{display:flex;align-items:center;gap:8px;}
-.assistant-panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:clamp(14px,3vw,28px);min-width:0;}
-.assistant-panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;}
-.assistant-panel-head>.ui-icon{color:var(--accent);}
-.assistant-panel-head>div{flex:1;min-width:140px;}
-.assistant-panel-head h2{font-size:clamp(22px,3vw,32px);}
-.assistant-panel-head p,.assistant-hint{font-size:13px;color:var(--muted);line-height:1.6;}
-.assistant-panel .button{min-height:44px;}
-.assistant-panel button:disabled{opacity:.55;cursor:not-allowed;transform:none;}
-.assistant-thread{display:grid;gap:14px;padding:20px 0;min-height:160px;}
-.assistant-welcome,.assistant-answer{background:var(--stage);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;overflow-wrap:anywhere;}
-.assistant-welcome h3{font-size:20px;margin-bottom:8px;}
-.assistant-welcome p,.assistant-answer p{color:var(--muted);line-height:1.7;font-size:14px;}
-.assistant-turn{display:grid;gap:10px;min-width:0;}
-.assistant-question{justify-self:end;background:var(--stage);border:1px solid var(--control-border);border-radius:12px;padding:12px;max-width:88%;overflow-wrap:anywhere;}
-.assistant-question .eyebrow{display:block;margin-bottom:5px;}
-.assistant-answer .eyebrow{color:var(--accent);margin-bottom:8px;font-size:11px;}
-.assistant-answer p+p{margin-top:10px;}
-.assistant-answer a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
-.assistant-citations{list-style:none;padding:8px 0 0;margin:12px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;}
-.assistant-citations a{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:12px;}
-.assistant-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
-.assistant-suggestions button{min-height:44px;border:1px solid var(--control-border);background:var(--stage);color:var(--ink);border-radius:8px;padding:8px 12px;text-align:left;font:inherit;font-size:13px;}
-.assistant-suggestions button:hover{border-color:var(--accent);}
-.assistant-form{display:grid;gap:10px;}
-.assistant-form>label{font-size:14px;font-weight:600;}
-.assistant-form textarea{font:inherit;width:100%;min-width:0;resize:vertical;border:1px solid var(--control-border);border-radius:8px;background:var(--stage);color:var(--ink);padding:12px;}
-.assistant-form textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-.assistant-consent{display:flex;align-items:center;gap:10px;min-height:44px;line-height:1.5;}
-.assistant-consent input{width:20px;height:20px;accent-color:var(--accent);flex:none;}
-.assistant-form .actions{margin-top:0;}
-
 /* Phase 12: publication-local styles; homepage cards remain unchanged. */
 .publication-page .case-head .eyebrow,.publication-meta,.publication-byline,.publication-meta>span,.publication-byline>span{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .insight-editorial{color:var(--muted);font-size:14px;max-width:76ch;line-height:1.6;margin-top:12px;}

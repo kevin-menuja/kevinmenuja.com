@@ -6,7 +6,7 @@ if(!cli)throw Error("Set LIGHTHOUSE_CLI to the installed Lighthouse cli/index.js
 const origin=process.env.PORTFOLIO_TEST_ORIGIN||"http://127.0.0.1:43897";
 const out=process.env.LIGHTHOUSE_OUTPUT||"artifacts/phase89-final";
 mkdirSync(out,{recursive:true});
-const routes=[["home","/"],["work","/work"],["flagship","/projects/tavriq-pos"],["lab","/lab"],["resume","/resume"],["assistant","/assistant"],["insights","/insights"],["article","/insights/multi-tenant-saas-boundaries"],["public-case","/projects/startek-print-hub-pos"]];
+const routes=[["home","/"],["work","/work"],["flagship","/projects/tavriq-pos"],["lab","/lab"],["resume","/resume"],["insights","/insights"],["article","/insights/multi-tenant-saas-boundaries"],["public-case","/projects/startek-print-hub-pos"]];
 const selected=process.env.LIGHTHOUSE_ROUTES?.split(",");
 const auditRoutes=selected?routes.filter(([name])=>selected.includes(name)):routes;
 if(!auditRoutes.length||selected?.some(name=>!routes.some(r=>r[0]===name)))throw Error("Unknown Lighthouse route");

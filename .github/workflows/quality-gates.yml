@@ -15,7 +15,6 @@ jobs:
     timeout-minutes: 25
     env:
       NEXT_TELEMETRY_DISABLED: '1'
-      PORTFOLIO_AI_ENABLED: '0'
       NEXT_PUBLIC_ENABLE_ANALYTICS: '0'
       VERCEL_ENV: production
       VERCEL_PROJECT_PRODUCTION_URL: portfolio.example.test
