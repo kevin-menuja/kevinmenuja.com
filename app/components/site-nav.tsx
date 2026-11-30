@@ -45,7 +45,7 @@ export function SiteNav(){
     };
   },[open]);
 
-  return <><header className="header" ref={header}>
+  return <header className="header" ref={header}>
     <nav className="shell nav" aria-label="Main navigation">
       <Link prefetch={false} href="/" className="brand" onClick={()=>setOpen(false)}>
         <span className="mark" aria-hidden="true">KM<span>.</span></span>
@@ -55,7 +55,7 @@ export function SiteNav(){
         {links.map(l=><Link prefetch={false} key={l.href} href={l.href} aria-current={pathname===l.href?"page":undefined}>{l.label}</Link>)}
       </div>
       <Link prefetch={false} className="contact-nav" href="/#contact">Let’s connect <Icon icon={ArrowUpRight} size="sm"/></Link>
-      <SoundToggle/><ThemeToggle/>
+      <div className="audio-control-anchor"><SoundToggle/><AudioInvitation/></div><ThemeToggle/>
       <button className="nav-toggle" ref={toggle} type="button" aria-expanded={open} aria-controls="mobile-nav" aria-label={open?"Close navigation":"Open navigation menu"} onClick={()=>setOpen(v=>!v)}>
         <Icon icon={open?X:Menu}/><span>{open?"Close":"Menu"}</span>
       </button>
@@ -64,5 +64,5 @@ export function SiteNav(){
       {links.map(l=><Link prefetch={false} key={l.href} href={l.href} aria-current={pathname===l.href?"page":undefined} onClick={()=>setOpen(false)}>{l.label}<Icon icon={ArrowRight} size="sm"/></Link>)}
       <Link prefetch={false} href="/#contact" onClick={()=>setOpen(false)}>Contact<Icon icon={ArrowRight} size="sm"/></Link>
     </nav>
-  </header><div className="shell audio-invitation-slot"><AudioInvitation/></div></>;
+  </header>;
 }

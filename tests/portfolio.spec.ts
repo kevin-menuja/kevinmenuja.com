@@ -660,3 +660,34 @@ test("first-interaction rejection leaves manual fallback without repeated automa
  await page.locator("h1").click();
  await expect(audio).toHaveAttribute("data-attempts","2");
 });
+
+test("compact audio notice is anchored to navigation without shifting the hero",async({page})=>{
+ await page.addInitScript(()=>{
+  HTMLMediaElement.prototype.play=function(){
+   return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));
+  };
+ });
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  await page.goto("/");
+  const notice=page.getByRole("region",{name:"Website audio invitation"});
+  await expect(notice).toBeVisible();
+  await expect(page.locator(".audio-control-anchor .audio-invitation")).toHaveCount(1);
+  await expect(page.locator(".audio-invitation-slot")).toHaveCount(0);
+  const bounds=await notice.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.width).toBeLessThanOrEqual(280);
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(width+1);
+  const heading=await page.locator("h1").boundingBox();
+  expect(heading).not.toBeNull();
+  const hx=heading!.x+heading!.width/2,hy=heading!.y+heading!.height/2;
+  expect(hx<bounds!.x||hx>bounds!.x+bounds!.width||hy<bounds!.y||hy>bounds!.y+bounds!.height).toBeTruthy();
+  const main=page.locator("main");
+  const initial=await main.evaluate(e=>e.getBoundingClientRect().top+scrollY);
+  await notice.getByRole("button",{name:"Continue without sound"}).click();
+  await expect(notice).toHaveCount(0);
+  expect(await main.evaluate(e=>e.getBoundingClientRect().top+scrollY)).toBeCloseTo(initial,0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ }
+});
