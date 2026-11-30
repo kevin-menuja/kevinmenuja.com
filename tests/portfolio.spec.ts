@@ -565,3 +565,45 @@ test("updated Tavriq and Nexus evidence galleries and video reels",async({page,r
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  }
 });
+
+test("blocked autoplay offers a responsive optional introduction and a persistent silent choice",async({page})=>{
+ await page.addInitScript(()=>{
+  const native=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(){
+   if(this.id==="site-audio"&&!this.dataset.autoplayAttempt){
+    this.dataset.autoplayAttempt="yes";
+    return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));
+   }
+   return native.call(this);
+  };
+ });
+ await page.setViewportSize({width:320,height:844});
+ await page.goto("/");
+ const invitation=page.getByRole("region",{name:"Website audio invitation"});
+ await expect(invitation).toBeVisible();
+ await expect(invitation.getByRole("button",{name:"Play Introduction"})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ const audio=page.locator("#site-audio");
+ await invitation.getByRole("button",{name:"Continue without sound"}).click();
+ await expect(invitation).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"Enable website audio"})).toBeFocused();
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+ await page.getByRole("button",{name:"Open navigation menu"}).click();
+ await page.locator("#mobile-nav").getByRole("link",{name:"CV",exact:true}).click();
+ await expect(page).toHaveURL(/\/resume$/);
+ await expect(invitation).toHaveCount(0);
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+ await page.reload();
+ await expect(invitation).toBeVisible();
+ await invitation.getByRole("button",{name:"Play Introduction"}).click();
+ await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeGreaterThan(0);
+ await expect(invitation).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"Mute website audio"})).toBeFocused();
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.muted)).toBe(false);
+ await audio.evaluate((a:HTMLAudioElement)=>{a.currentTime=a.duration-.25;});
+ await expect(audio).toHaveAttribute("src","/audio/ambient.m4a");
+ await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeGreaterThan(0);
+ await page.getByRole("button",{name:"Mute website audio"}).click();
+ await expect(invitation).toHaveCount(0);
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+});
