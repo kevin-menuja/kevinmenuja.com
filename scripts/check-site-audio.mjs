@@ -38,6 +38,30 @@ try{
     console.log("Chromium: full reload resumes audible music despite previous mute");
    }
    console.log(name+": voice, transition, actual music loop, mute PASS");
+   const retry=await browser.newPage({viewport:{width:390,height:844}});
+   await retry.addInitScript(()=>{
+    const original=HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play=function(){
+     if(this.id==="site-audio"&&!this.dataset.firstAttempt){this.dataset.firstAttempt="yes";return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));}
+     return original.call(this);
+    };
+   });
+   await retry.goto(url);
+   const invite=retry.getByRole("region",{name:"Website audio invitation"});
+   await invite.getByText("Sound may start on your first click or tap.",{exact:false}).waitFor();
+   await retry.locator("h1").click();
+   await retry.waitForFunction(()=>{const a=document.querySelector("#site-audio");return a?.currentTime>0&&!a.paused&&!a.muted;},{},{timeout:10000});
+   await invite.waitFor({state:"hidden"});
+   await retry.getByRole("button",{name:"Mute website audio"}).click();
+   await retry.locator("h1").click();
+   assert(await retry.locator("#site-audio").evaluate(a=>a.paused));
+   await retry.reload();
+   await invite.getByRole("button",{name:"Continue without sound"}).click();
+   await retry.locator("h1").click();
+   assert(await retry.locator("#site-audio").evaluate(a=>a.paused));
+   await retry.close();
+   console.log(name+": simulated initial block, actual click playback, opt-out PASS");
+
   }finally{await browser?.close();}
  }
 }finally{proc.kill("SIGTERM");}

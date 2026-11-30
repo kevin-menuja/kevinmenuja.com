@@ -431,7 +431,9 @@ test("site audio attempts unmuted autoplay on every full visit despite legacy mu
  expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
  await page.locator(".navlinks").getByRole("link",{name:"Insights",exact:true}).click();
  await expect(page).toHaveURL(/\/insights$/);
- await expect(audio).toHaveAttribute("data-autoplay-attempt","1");
+ await expect(audio).toHaveAttribute("data-autoplay-attempt","2");
+ await expect(audio).toHaveAttribute("data-autoplay-muted","false");
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
  await page.reload();
  await expect(audio).toHaveAttribute("data-autoplay-attempt","1");
  await expect(audio).toHaveAttribute("data-autoplay-muted","false");
@@ -562,6 +564,130 @@ test("updated Tavriq and Nexus evidence galleries and video reels",async({page,r
   await expect.poll(()=>v.evaluate((video:HTMLVideoElement)=>video.currentTime)).toBeGreaterThan(0);
   await v.evaluate((video:HTMLVideoElement)=>video.pause());
   await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ }
+});
+
+test("blocked autoplay offers a responsive optional introduction and a persistent silent choice",async({page})=>{
+ await page.addInitScript(()=>{
+  const native=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(){
+   if(this.id==="site-audio"&&!this.dataset.autoplayAttempt){
+    this.dataset.autoplayAttempt="yes";
+    return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));
+   }
+   return native.call(this);
+  };
+ });
+ await page.setViewportSize({width:320,height:844});
+ await page.goto("/");
+ const invitation=page.getByRole("region",{name:"Website audio invitation"});
+ await expect(invitation).toBeVisible();
+ await expect(invitation.getByRole("button",{name:"Play Introduction"})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ const audio=page.locator("#site-audio");
+ await invitation.getByRole("button",{name:"Continue without sound"}).click();
+ await expect(invitation).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"Enable website audio"})).toBeFocused();
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+ await page.getByRole("button",{name:"Open navigation menu"}).click();
+ await page.locator("#mobile-nav").getByRole("link",{name:"CV",exact:true}).click();
+ await expect(page).toHaveURL(/\/resume$/);
+ await expect(invitation).toHaveCount(0);
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+ await page.reload();
+ await expect(invitation).toBeVisible();
+ await invitation.getByRole("button",{name:"Play Introduction"}).click();
+ await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeGreaterThan(0);
+ await expect(invitation).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"Mute website audio"})).toBeFocused();
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.muted)).toBe(false);
+ await audio.evaluate((a:HTMLAudioElement)=>{a.currentTime=a.duration-.25;});
+ await expect(audio).toHaveAttribute("src","/audio/ambient.m4a");
+ await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeGreaterThan(0);
+ await page.getByRole("button",{name:"Mute website audio"}).click();
+ await expect(invitation).toHaveCount(0);
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+});
+
+test("first trusted page interaction retries blocked autoplay once, while synthetic clicks do not",async({page})=>{
+ await page.addInitScript(()=>{
+  const native=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(){
+   if(this.id==="site-audio"){
+    const count=Number(this.dataset.attempts||0)+1;
+    this.dataset.attempts=String(count);
+    if(count===1)return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));
+   }
+   return native.call(this);
+  };
+ });
+ await page.goto("/");
+ const audio=page.locator("#site-audio");
+ const invitation=page.getByRole("region",{name:"Website audio invitation"});
+ await expect(invitation).toContainText("Sound may start on your first click or tap");
+ await page.locator("h1").dispatchEvent("click");
+ await expect(audio).toHaveAttribute("data-attempts","1");
+ await page.locator("h1").click();
+ await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeGreaterThan(0);
+ await expect(audio).toHaveAttribute("data-attempts","2");
+ await expect(invitation).toHaveCount(0);
+ await page.getByRole("button",{name:"Mute website audio"}).click();
+ await page.locator("h1").click();
+ await expect(audio).toHaveAttribute("data-attempts","2");
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+});
+
+test("first-interaction rejection leaves manual fallback without repeated automatic attempts",async({page})=>{
+ await page.addInitScript(()=>{
+  HTMLMediaElement.prototype.play=function(){
+   if(this.id==="site-audio")this.dataset.attempts=String(Number(this.dataset.attempts||0)+1);
+   return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));
+  };
+ });
+ await page.goto("/");
+ const audio=page.locator("#site-audio");
+ const invitation=page.getByRole("region",{name:"Website audio invitation"});
+ await expect(invitation).toBeVisible();
+ await page.locator("h1").click();
+ await expect(audio).toHaveAttribute("data-attempts","2");
+ await expect(invitation).not.toContainText("Sound may start on your first click or tap");
+ await page.locator("h1").click();
+ await expect(audio).toHaveAttribute("data-attempts","2");
+ await expect(invitation.getByRole("button",{name:"Play Introduction"})).toBeVisible();
+ await invitation.getByRole("button",{name:"Continue without sound"}).click();
+ await expect(invitation).toHaveCount(0);
+ await page.locator("h1").click();
+ await expect(audio).toHaveAttribute("data-attempts","2");
+});
+
+test("compact audio notice is anchored to navigation without shifting the hero",async({page})=>{
+ await page.addInitScript(()=>{
+  HTMLMediaElement.prototype.play=function(){
+   return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));
+  };
+ });
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  await page.goto("/");
+  const notice=page.getByRole("region",{name:"Website audio invitation"});
+  await expect(notice).toBeVisible();
+  await expect(page.locator(".audio-control-anchor .audio-invitation")).toHaveCount(1);
+  await expect(page.locator(".audio-invitation-slot")).toHaveCount(0);
+  const bounds=await notice.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.width).toBeLessThanOrEqual(280);
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(width+1);
+  const heading=await page.locator("h1").boundingBox();
+  expect(heading).not.toBeNull();
+  const hx=heading!.x+heading!.width/2,hy=heading!.y+heading!.height/2;
+  expect(hx<bounds!.x||hx>bounds!.x+bounds!.width||hy<bounds!.y||hy>bounds!.y+bounds!.height).toBeTruthy();
+  const main=page.locator("main");
+  const initial=await main.evaluate(e=>e.getBoundingClientRect().top+scrollY);
+  await notice.getByRole("button",{name:"Continue without sound"}).click();
+  await expect(notice).toHaveCount(0);
+  expect(await main.evaluate(e=>e.getBoundingClientRect().top+scrollY)).toBeCloseTo(initial,0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  }
 });

@@ -5,7 +5,7 @@ import { Icon } from "./ui-icon";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {profile} from "../profile";
-import {SoundToggle} from "./site-audio";
+import {AudioInvitation,SoundToggle} from "./site-audio";
 import {ThemeToggle} from "./theme-toggle";
 import {useEffect, useRef, useState} from "react";
 
@@ -55,7 +55,7 @@ export function SiteNav(){
         {links.map(l=><Link prefetch={false} key={l.href} href={l.href} aria-current={pathname===l.href?"page":undefined}>{l.label}</Link>)}
       </div>
       <Link prefetch={false} className="contact-nav" href="/#contact">Let’s connect <Icon icon={ArrowUpRight} size="sm"/></Link>
-      <SoundToggle/><ThemeToggle/>
+      <div className="audio-control-anchor"><SoundToggle/><AudioInvitation/></div><ThemeToggle/>
       <button className="nav-toggle" ref={toggle} type="button" aria-expanded={open} aria-controls="mobile-nav" aria-label={open?"Close navigation":"Open navigation menu"} onClick={()=>setOpen(v=>!v)}>
         <Icon icon={open?X:Menu}/><span>{open?"Close":"Menu"}</span>
       </button>
