@@ -56,3 +56,13 @@ test("assistant stops an interrupted request and does not persist conversation",
  await expect(page.getByRole("status")).toHaveText("Response stopped.");
  await page.reload();await expect(page.locator(".assistant-turn")).toHaveCount(0);
 });
+
+test("portfolio summary and assistant groups have supported accessible names",async({page})=>{
+ await page.goto("/");
+ await expect(page.getByRole("group",{name:"Portfolio at a glance",exact:true})).toBeVisible();
+ await page.goto("/assistant");
+ await expect(page.getByRole("group",{name:"Conversation",exact:true})).toBeVisible();
+ const suggested=page.getByRole("group",{name:"Suggested questions",exact:true});
+ await expect(suggested).toBeVisible();
+ await expect(suggested.getByRole("button")).toHaveCount(5);
+});

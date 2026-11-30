@@ -38,11 +38,11 @@ export function AssistantChat(){
  }
  return <section className="assistant-panel" aria-labelledby="assistant-chat-title">
   <div className="assistant-panel-head"><Icon icon={MessageCircle} size="lg"/><div><h2 id="assistant-chat-title">Portfolio assistant</h2><p>Each question is independent. Answers cite approved public portfolio pages.</p></div><button type="button" className="button secondary" disabled={busy||!messages.length} onClick={()=>{setMessages([]);setStatus("Conversation cleared.");field.current?.focus();}}>Clear <Icon icon={RotateCcw} size="sm"/></button></div>
-  <div className="assistant-thread" aria-label="Conversation">
+  <div className="assistant-thread" role="group" aria-label="Conversation">
    {!messages.length&&<div className="assistant-welcome"><h3>Explore the engineering work.</h3><p>Ask about Kevin&apos;s projects, completed qualifications, skills or recruitment. Try one of the questions below.</p></div>}
    {messages.map((m,i)=><article className="assistant-turn" key={i}><p className="assistant-question"><span className="eyebrow">YOU</span>{m.question}</p><div className="assistant-answer"><p className="eyebrow">{m.mode||"PORTFOLIO ASSISTANT"}</p>{m.parts.map((p,j)=><p key={j}>{p.text} {p.sourceId&&<a href={m.sources.find(s=>s.id===p.sourceId)?.href||"/resume"}>[{m.sources.find(s=>s.id===p.sourceId)?.title||"Source"}]</a>}</p>)}{m.error&&<p>{m.error}</p>}{m.sources.length>0&&<ul className="assistant-citations" aria-label="Sources">{m.sources.map(s=><li key={s.id}><a href={s.href}>{s.title} <Icon icon={ArrowUpRight} size="xs"/></a></li>)}</ul>}</div></article>)}
   </div>
-  <div className="assistant-suggestions" aria-label="Suggested questions">{suggestions.map(q=><button type="button" key={q} disabled={busy} onClick={()=>ask(q)}>{q}</button>)}</div>
+  <div className="assistant-suggestions" role="group" aria-label="Suggested questions">{suggestions.map(q=><button type="button" key={q} disabled={busy} onClick={()=>ask(q)}>{q}</button>)}</div>
   <form className="assistant-form" onSubmit={e=>{e.preventDefault();void ask(question);}}>
    <label htmlFor="assistant-question">Your question</label><textarea ref={field} id="assistant-question" rows={3} value={question} maxLength={400} required disabled={busy} onChange={e=>setQuestion(e.target.value)}/>
    <label className="assistant-consent"><input type="checkbox" checked={ai} disabled={busy} onChange={e=>setAi(e.target.checked)}/> Allow optional AI-assisted source selection (question and retrieved public passages may be sent to OpenAI).</label>

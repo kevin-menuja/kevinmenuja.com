@@ -41,7 +41,7 @@ export default function Home(){
         </div>
         <div className="hero-bottomline"><a className="scroll-cue" href="#work">SCROLL TO EXPLORE <Icon icon={ArrowDown} size="sm"/></a></div>
       </section>
-      <div className="strip" aria-label="Portfolio at a glance">
+      <div className="strip" role="group" aria-label="Portfolio at a glance">
         <div><b>{String(featuredProjects.length).padStart(2,"0")}</b><span>Featured projects</span></div>
         <div><b>02</b><span>Completed diplomas</span></div>
         <div><b>AI</b><span>Current learning focus</span></div>
