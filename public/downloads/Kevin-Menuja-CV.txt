@@ -1,0 +1,56 @@
+Kevin Menuja
+AI Powered Full-Stack Software Engineer
+Sri Lanka | kevinmenuja11@gmail.com
+https://github.com/kevin-menuja
+https://www.linkedin.com/in/kevin-menuja-st20345403
+https://kevinmenuja-portfolio.vercel.app/resume
+
+PROFESSIONAL SUMMARY
+Early-career full-stack software developer and technology entrepreneur with hands-on experience building business applications, REST APIs, relational data models and role-based workflows. Completed a Higher Diploma in Computing & Software Engineering. Uses AI-assisted development and is building deeper expertise in applied AI integration, secure delivery and SaaS.
+
+TECHNICAL SKILLS
+Frontend: TypeScript, JavaScript, React, Next.js, HTML, CSS
+Backend and data: C#, ASP.NET Core, REST APIs, Node.js, PHP, PostgreSQL, MySQL, Prisma, EF Core
+Engineering practices: Git, Docker, automated testing, role-based access, documentation
+Applied AI: AI-assisted development, prompt engineering, local tool and approval workflows
+Developing expertise: Python, FastAPI, LLM APIs, RAG, agents, evaluations, CI/CD and cloud architecture
+
+SELECTED PROJECTS
+Tavriq POS — Independent · Under development
+Next.js, TypeScript, Prisma, PostgreSQL
+Multi-restaurant POS with tenant-scoped access, outlet workflows, transactional checkout and reporting.
+https://kevinmenuja-portfolio.vercel.app/projects/tavriq-pos
+
+Startek Nexus CRM — Business software · Development candidate
+Next.js, TypeScript, Prisma, PostgreSQL
+CRM for clients, projects, tasks and staff, with server-side authorization and audit records. Release review pending.
+https://kevinmenuja-portfolio.vercel.app/projects/startek-nexus
+
+Startek Print Hub POS — Business operations project
+Next.js, TypeScript, Prisma, PostgreSQL
+Free-text billing, quotations, invoicing, print jobs, register reconciliation and history-preserving financial records.
+https://kevinmenuja-portfolio.vercel.app/projects/startek-print-hub-pos
+
+ServiceOps — Completed five-person academic group project
+Next.js, ASP.NET Core, PostgreSQL
+Allocated project management, architecture and backend integration responsibilities for service operations; AI Copilot remains a future direction.
+https://kevinmenuja-portfolio.vercel.app/projects/serviceops-group-project
+
+OpsPilot AI — Local applied AI prototype
+Node.js, SQLite, optional OpenAI and n8n
+Ticket classification, validated tools and approval-gated actions. Verified local rules-only mode; live model evaluation remains future work.
+https://kevinmenuja-portfolio.vercel.app/projects/opspilot-ai
+
+EXPERIENCE
+Technology entrepreneurship and freelance development
+Startek (PVT) LTD: entrepreneurial work across web development, digital marketing and printing services; building practical business software and exploring SaaS opportunities.
+
+EDUCATION
+Higher Diploma in Computing & Software Engineering
+ICBT Campus Colombo | Cardiff Metropolitan University (UK) affiliation | Completed
+OTHM Level 3 Foundation Diploma in Higher Studies
+ICBT Campus Colombo | Completed
+G.C.E. Ordinary Level
+Christ King College, Pannipitiya | Completed
+
+Open to international remote software engineering employment and technical interviews.

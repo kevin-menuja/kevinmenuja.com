@@ -1,0 +1,87 @@
+{
+  "name": "Kevin Menuja",
+  "title": "AI Powered Full-Stack Software Engineer",
+  "location": "Sri Lanka",
+  "email": "kevinmenuja11@gmail.com",
+  "github": "https://github.com/kevin-menuja",
+  "linkedin": "https://www.linkedin.com/in/kevin-menuja-st20345403",
+  "summary": "Early-career full-stack software developer and technology entrepreneur with hands-on experience building business applications, REST APIs, relational data models and role-based workflows. Completed a Higher Diploma in Computing & Software Engineering. Uses AI-assisted development and is building deeper expertise in applied AI integration, secure delivery and SaaS.",
+  "skills": [
+    {
+      "label": "Frontend",
+      "text": "TypeScript, JavaScript, React, Next.js, HTML, CSS"
+    },
+    {
+      "label": "Backend and data",
+      "text": "C#, ASP.NET Core, REST APIs, Node.js, PHP, PostgreSQL, MySQL, Prisma, EF Core"
+    },
+    {
+      "label": "Engineering practices",
+      "text": "Git, Docker, automated testing, role-based access, documentation"
+    },
+    {
+      "label": "Applied AI",
+      "text": "AI-assisted development, prompt engineering, local tool and approval workflows"
+    },
+    {
+      "label": "Developing expertise",
+      "text": "Python, FastAPI, LLM APIs, RAG, agents, evaluations, CI/CD and cloud architecture"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Tavriq POS",
+      "slug": "tavriq-pos",
+      "role": "Independent · Under development",
+      "stack": "Next.js, TypeScript, Prisma, PostgreSQL",
+      "text": "Multi-restaurant POS with tenant-scoped access, outlet workflows, transactional checkout and reporting."
+    },
+    {
+      "name": "Startek Nexus CRM",
+      "slug": "startek-nexus",
+      "role": "Business software · Development candidate",
+      "stack": "Next.js, TypeScript, Prisma, PostgreSQL",
+      "text": "CRM for clients, projects, tasks and staff, with server-side authorization and audit records. Release review pending."
+    },
+    {
+      "name": "Startek Print Hub POS",
+      "slug": "startek-print-hub-pos",
+      "role": "Business operations project",
+      "stack": "Next.js, TypeScript, Prisma, PostgreSQL",
+      "text": "Free-text billing, quotations, invoicing, print jobs, register reconciliation and history-preserving financial records."
+    },
+    {
+      "name": "ServiceOps",
+      "slug": "serviceops-group-project",
+      "role": "Completed five-person academic group project",
+      "stack": "Next.js, ASP.NET Core, PostgreSQL",
+      "text": "Allocated project management, architecture and backend integration responsibilities for service operations; AI Copilot remains a future direction."
+    },
+    {
+      "name": "OpsPilot AI",
+      "slug": "opspilot-ai",
+      "role": "Local applied AI prototype",
+      "stack": "Node.js, SQLite, optional OpenAI and n8n",
+      "text": "Ticket classification, validated tools and approval-gated actions. Verified local rules-only mode; live model evaluation remains future work."
+    }
+  ],
+  "experience": {
+    "heading": "Technology entrepreneurship and freelance development",
+    "text": "Startek (PVT) LTD: entrepreneurial work across web development, digital marketing and printing services; building practical business software and exploring SaaS opportunities."
+  },
+  "education": [
+    {
+      "title": "Higher Diploma in Computing & Software Engineering",
+      "detail": "ICBT Campus Colombo | Cardiff Metropolitan University (UK) affiliation | Completed"
+    },
+    {
+      "title": "OTHM Level 3 Foundation Diploma in Higher Studies",
+      "detail": "ICBT Campus Colombo | Completed"
+    },
+    {
+      "title": "G.C.E. Ordinary Level",
+      "detail": "Christ King College, Pannipitiya | Completed"
+    }
+  ],
+  "opportunities": "Open to international remote software engineering employment and technical interviews."
+}

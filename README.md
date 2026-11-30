@@ -1,77 +1,17 @@
-# Kevin Menuja — Personal Portfolio
-
-**Personal website and digital portfolio** for Kevin Menuja, a Sri Lankan developer and founder of Startek.
-
-**GitHub Pages project:** [kevin-menuja.github.io/kevinmenuja.com](https://kevin-menuja.github.io/kevinmenuja.com/)  
-**Source owner:** [@kevin-menuja](https://github.com/kevin-menuja)
-
-> The repository was transferred from `Startek-pvt-ltd` to the personal GitHub account. The GitHub Pages URL changed as part of the transfer; verify the new Pages publishing configuration and update external links.
-
-## Overview
-
-A responsive personal-brand website introducing Kevin Menuja's professional background, computing education, digital services, Startek business divisions, selected work, and contact channels.
-
-### Main sections
-
-- Hero introduction with portrait and calls to action
-- About, education timeline, and founder background
-- Web development, mobile development, digital marketing, UI/UX, and content services
-- Startek business identity and divisions
-- Selected work highlights
-- Email contact form and social links
-
-## Technology
-
-| Area | Implementation |
-| --- | --- |
-| Markup | HTML5 |
-| Styling | CSS3 and responsive layouts |
-| Interaction | Vanilla JavaScript |
-| Visual effects | HTML Canvas, particles, cursor effects, and Three.js loaded as an ES module from a CDN |
-| Hosting | GitHub Pages |
-
-The project is intentionally **static** and currently has no package manager, backend, database, or build step.
-
-## Local preview
-
-Clone this repository:
-
-```bash
-git clone https://github.com/kevin-menuja/kevinmenuja.com.git
-cd kevinmenuja.com
-```
-
-Serve the project locally (Python 3 example):
-
-```bash
-python3 -m http.server 8000
-```
-
-Open `http://localhost:8000/` in a browser. An internet connection is needed for remote fonts and Three.js assets.
-
-## Contact form behavior
-
-The site's contact form uses a `mailto:` action. **It is not connected to a backend form processor** and therefore depends on the visitor having a configured email client.
-
+# Kevin Menuja — Portfolio V2
+Professional engineering portfolio using Next.js App Router and TypeScript. V2 separates completed work from current AI learning, with evidence-backed project case-study routes, repository links, and authentic source-derived previews where available. Diagrams on cards are labeled illustrations rather than screenshots.
+## Development
+Requires Node.js 22+.
+- npm ci
+- npm run dev
+- npm run lint
+- npm run typecheck
+- npm run build
 ## Deployment
-
-This is a GitHub Pages website. To verify or reconfigure deployment after ownership transfer:
-
-1. Open **Settings → Pages** in this repository.
-2. Verify the publishing source, branch, and folder match the static files on `main`.
-3. Open the new Pages URL and test desktop and mobile behavior.
-4. Update any old `startek-pvt-ltd.github.io` links on your CV, LinkedIn, and social profiles.
-
-## Portfolio maintenance checklist
-
-- [ ] Confirm the new GitHub Pages URL loads
-- [ ] Test navigation, responsiveness, and keyboard accessibility
-- [ ] Check contrast and reduced-motion behavior
-- [ ] Verify every social and GitHub link
-- [ ] Confirm the email contact flow on mobile and desktop
-- [ ] Review images for accessible alternative text and appropriate sizing
-- [ ] Add current full-stack and AI engineering project case studies when ready
-
----
-
-**Source and content ownership:** Kevin Menuja. Startek remains the name of the associated business and its divisions.
+Vercel, connected to the existing GitHub repository. The isolated review branch is for protected Preview testing; main remains unchanged until separately approved. This is a personal career and recruitment portfolio, not a commercial services site. Contact prepares an email draft locally. The hosted assistant requires a dedicated Redis admission store and fails closed when unavailable; optional paid AI and analytics are disabled by default. See .env.example for configuration names, not credentials.
+## Image provenance
+Portrait: owner-approved black-and-white Kevin Menuja 2.png, visually matched to the supplied image and converted to WebP without retouching. ServiceOps: checked-in operations-light.webp application preview. NWSDB: published admin-analytics.png report screenshot, previously privacy-reviewed. PrintXpress: published docs/screenshots/home.png historical screenshot. Rice & Kottu Hut POS: checked-in docs/portfolio/pos-desktop.jpg billing screenshot, using synthetic demo data. Startek Print Hub POS: owner-supplied real administrator dashboard screenshot; financial amounts and monthly sales chart masked before publication, resized to 1440 × 811 WebP. No production account was accessed for this screenshot. SwiftDrive Rentals: homepage captured 25 November 2026 from a disposable local PHP/MySQL instance seeded from the published synthetic SQL. All six featured projects use genuine application screenshots or existing source-derived application previews. No AI-generated dashboard imagery is used. SwiftDrive homepage rendering is not a complete booking acceptance test.
+## Brand system
+Approved dark theme: background #0B0D10, surfaces #171A1F, text #F5F7FA, muted #A7B0B8, accent #CFE8B0, hover #7FA36B, borders #2A2F36. Portrait preserves the full original image; CSS scales it without stretching.
+## Maintenance
+Project entries and scope limitations are defined in app/projects.ts. Verify claims and links against the source repositories before publishing edits. Add a CV only when the owner supplies an approved version. Set canonical metadata, sitemap and public domain only once the intended production URL is confirmed. The old static website files remain on this branch for rollback context; main is unchanged.
