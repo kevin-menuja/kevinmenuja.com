@@ -431,7 +431,9 @@ test("site audio attempts unmuted autoplay on every full visit despite legacy mu
  expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
  await page.locator(".navlinks").getByRole("link",{name:"Insights",exact:true}).click();
  await expect(page).toHaveURL(/\/insights$/);
- await expect(audio).toHaveAttribute("data-autoplay-attempt","1");
+ await expect(audio).toHaveAttribute("data-autoplay-attempt","2");
+ await expect(audio).toHaveAttribute("data-autoplay-muted","false");
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
  await page.reload();
  await expect(audio).toHaveAttribute("data-autoplay-attempt","1");
  await expect(audio).toHaveAttribute("data-autoplay-muted","false");
@@ -606,4 +608,55 @@ test("blocked autoplay offers a responsive optional introduction and a persisten
  await page.getByRole("button",{name:"Mute website audio"}).click();
  await expect(invitation).toHaveCount(0);
  expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+});
+
+test("first trusted page interaction retries blocked autoplay once, while synthetic clicks do not",async({page})=>{
+ await page.addInitScript(()=>{
+  const native=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(){
+   if(this.id==="site-audio"){
+    const count=Number(this.dataset.attempts||0)+1;
+    this.dataset.attempts=String(count);
+    if(count===1)return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));
+   }
+   return native.call(this);
+  };
+ });
+ await page.goto("/");
+ const audio=page.locator("#site-audio");
+ const invitation=page.getByRole("region",{name:"Website audio invitation"});
+ await expect(invitation).toContainText("Sound may start on your first click or tap");
+ await page.locator("h1").dispatchEvent("click");
+ await expect(audio).toHaveAttribute("data-attempts","1");
+ await page.locator("h1").click();
+ await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeGreaterThan(0);
+ await expect(audio).toHaveAttribute("data-attempts","2");
+ await expect(invitation).toHaveCount(0);
+ await page.getByRole("button",{name:"Mute website audio"}).click();
+ await page.locator("h1").click();
+ await expect(audio).toHaveAttribute("data-attempts","2");
+ expect(await audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+});
+
+test("first-interaction rejection leaves manual fallback without repeated automatic attempts",async({page})=>{
+ await page.addInitScript(()=>{
+  HTMLMediaElement.prototype.play=function(){
+   if(this.id==="site-audio")this.dataset.attempts=String(Number(this.dataset.attempts||0)+1);
+   return Promise.reject(new DOMException("Autoplay blocked","NotAllowedError"));
+  };
+ });
+ await page.goto("/");
+ const audio=page.locator("#site-audio");
+ const invitation=page.getByRole("region",{name:"Website audio invitation"});
+ await expect(invitation).toBeVisible();
+ await page.locator("h1").click();
+ await expect(audio).toHaveAttribute("data-attempts","2");
+ await expect(invitation).not.toContainText("Sound may start on your first click or tap");
+ await page.locator("h1").click();
+ await expect(audio).toHaveAttribute("data-attempts","2");
+ await expect(invitation.getByRole("button",{name:"Play Introduction"})).toBeVisible();
+ await invitation.getByRole("button",{name:"Continue without sound"}).click();
+ await expect(invitation).toHaveCount(0);
+ await page.locator("h1").click();
+ await expect(audio).toHaveAttribute("data-attempts","2");
 });

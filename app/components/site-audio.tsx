@@ -4,8 +4,8 @@ import { Icon } from "./ui-icon";
 import {createContext,useContext,useCallback,useEffect,useRef,useState,type ReactNode} from "react";
 type Track="intro"|"music";
 type Prompt="none"|"blocked"|"unavailable";
-type AudioState={playing:boolean;track:Track;prompt:Prompt;toggle:()=>void;start:()=>void;dismiss:()=>void};
-const AudioContext=createContext<AudioState>({playing:false,track:"intro",prompt:"none",toggle:()=>{},start:()=>{},dismiss:()=>{}});
+type AudioState={playing:boolean;track:Track;prompt:Prompt;firstInteraction:boolean;toggle:()=>void;start:()=>void;dismiss:()=>void};
+const AudioContext=createContext<AudioState>({playing:false,track:"intro",prompt:"none",firstInteraction:false,toggle:()=>{},start:()=>{},dismiss:()=>{}});
 const completed="km-intro-completed-v2";
 const sources={intro:"/audio/introduction.mp3",music:"/audio/ambient.m4a"};
 function readCompletion(){try{return window.sessionStorage.getItem(completed)==="yes";}catch{return false;}}
@@ -18,6 +18,7 @@ export function SiteAudio({children}:{children:ReactNode}){
  const [playing,setPlaying]=useState(false);
  const [track,setTrack]=useState<Track>("intro");
  const [prompt,setPrompt]=useState<Prompt>("none");
+ const [firstInteraction,setFirstInteraction]=useState(true);
  const play=useCallback(()=>{
   const a=player.current;if(!a||!permitted.current)return;
   const id=++request.current;
@@ -45,22 +46,40 @@ export function SiteAudio({children}:{children:ReactNode}){
   play();
   return()=>{++request.current;permitted.current=false;a.pause();};
  },[play]);
+ // Retry synchronously in a trusted click activation, not in a timer or effect.
+ // Explicit audio controls, forms, media and external actions retain their own behavior.
+ useEffect(()=>{
+  if(prompt!=="blocked"||!firstInteraction)return;
+  const activate=(event:MouseEvent)=>{
+   if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const target=event.target;
+   if(!(target instanceof Element)||target.closest(".audio-invitation,.sound-toggle,form,input,textarea,select,[contenteditable]:not([contenteditable='false']),audio,video,[download],a[target='_blank'],a[href^='mailto:'],a[href^='tel:']"))return;
+   if(!permitted.current||!player.current?.paused)return;
+   // Disarm before playback so the retry is at most once per document.
+   document.removeEventListener("click",activate,true);
+   setFirstInteraction(false);
+   player.current.muted=false;
+   play();
+  };
+  document.addEventListener("click",activate,true);
+  return()=>document.removeEventListener("click",activate,true);
+ },[prompt,firstInteraction,play]);
  function start(){
   const a=player.current;if(!a)return;
-  permitted.current=true;a.muted=false;play();
+  setFirstInteraction(false);permitted.current=true;a.muted=false;play();
  }
  function dismiss(){
-  ++request.current;permitted.current=false;player.current?.pause();setPlaying(false);setPrompt("none");
+  ++request.current;permitted.current=false;setFirstInteraction(false);player.current?.pause();setPlaying(false);setPrompt("none");
  }
  function toggle(){
   const a=player.current;if(!a)return;
   if(!a.paused){dismiss();return;}
   start();
  }
- return <AudioContext.Provider value={{playing,track,prompt,toggle,start,dismiss}}>
+ return <AudioContext.Provider value={{playing,track,prompt,firstInteraction,toggle,start,dismiss}}>
   {children}
   <audio id="site-audio" ref={player} src={sources.intro} preload="none"
-   onPlaying={()=>{if(!permitted.current){player.current?.pause();return;}setPlaying(true);setTrack(activeTrack.current);setPrompt("none");}}
+   onPlaying={()=>{if(!permitted.current){player.current?.pause();return;}setPlaying(true);setTrack(activeTrack.current);setFirstInteraction(false);setPrompt("none");}}
    onPause={()=>setPlaying(false)}
    onEnded={()=>{if(activeTrack.current==="intro"){rememberCompletion();changeTrack("music");play();}}}
    onError={()=>{setPlaying(false);if(!permitted.current)return;if(activeTrack.current==="intro"){changeTrack("music");play();}else{setPrompt("unavailable");}}}/>
@@ -73,7 +92,7 @@ export function SoundToggle(){
  </button>;
 }
 export function AudioInvitation(){
- const {prompt,track,start,dismiss}=useContext(AudioContext);
+ const {prompt,track,firstInteraction,start,dismiss}=useContext(AudioContext);
  if(prompt==="none")return null;
  const intro=track==="intro",failed=prompt==="unavailable";
  function focusSound(){document.getElementById("website-audio-control")?.focus({preventScroll:true});}
@@ -81,7 +100,8 @@ export function AudioInvitation(){
   <div className="audio-invitation-copy">
    <span className="audio-invitation-icon"><Icon icon={Headphones}/></span>
    <div><p className="audio-invitation-title">{failed?"Audio is temporarily unavailable":"Experience my portfolio"}</p>
-    <p className="audio-invitation-description">{failed?"Try again or continue without sound.":intro?"Listen to my personal introduction · 26 sec":"Listen to the background music"}</p></div>
+    <p className="audio-invitation-description">{failed?"Try again or continue without sound.":intro?"Listen to my personal introduction · 26 sec":"Listen to the background music"}</p>
+    {!failed&&firstInteraction&&<p className="audio-invitation-description audio-interaction-notice">Sound may start on your first click or tap. Choose Continue without sound to opt out.</p>}</div>
   </div>
   <div className="audio-invitation-actions">
    <button type="button" className="audio-invitation-play" onClick={()=>{focusSound();start();}}><Icon icon={Play} size="sm"/>{failed?"Try audio again":intro?"Play Introduction":"Play Background Music"}</button>

@@ -987,3 +987,5 @@ html.motion-disabled .lab-progress span{transition:none;}
 .audio-invitation-skip{background:transparent;color:var(--muted)}
 .audio-invitation-skip:hover{color:var(--ink);border-color:var(--control-border)}
 @media(max-width:720px){.audio-invitation{align-items:stretch;flex-direction:column;padding:10px 12px;gap:8px}.audio-invitation-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.audio-invitation-play,.audio-invitation-skip{padding:6px;font-size:12px;white-space:normal}}
+
+.audio-interaction-notice{margin-top:4px;max-width:48ch}
