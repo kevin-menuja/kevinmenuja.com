@@ -7,10 +7,11 @@ export type FlagshipEvidence = {
  verification:{label:string;kind:"Fresh check"|"Historical record"|"Open gate";detail:string}[];
  milestones:{date:string;title:string;detail:string}[];
  video:{file:string;poster:string;kind:string;steps:string[]};
+ interfaceReel?:{file:string;poster:string;description:string};
 };
 export const flagshipEvidence:Record<string,FlagshipEvidence>={
  "tavriq-pos":{
- overview:"An independently developed restaurant SaaS prototype. Alpha 4 separates restaurant and outlet operations from the earlier single-restaurant system. The focus is correct tenant authorization, recorded checkout and operational traceability before commercial release.",
+ overview:"An independently developed restaurant SaaS prototype. Alpha 4 separates restaurant and outlet operations from the earlier single-restaurant system. The focus is correct tenant authorization, recorded checkout and operational traceability before commercial release. As of 1 December 2026, M1 security and recovery acceptance remains open; the latest committed source is 3ad3de8 with uncommitted authority-protocol candidate work.",
  architecture:[
  {title:"Restaurant workspace",tech:"Next.js / React",detail:"Authenticated outlet discovery, menu, POS, order history, shifts and reporting."},
  {title:"Tenant authorization",tech:"Auth.js / TypeScript",detail:"Resolve active account, organization membership, outlet assignment and module grants on the server."},
@@ -31,23 +32,27 @@ export const flagshipEvidence:Record<string,FlagshipEvidence>={
  {challenge:"Prevent repeated checkout and incorrect pricing",approach:"Re-read outlet menu prices and persist snapshots with a tenant-scoped token and request fingerprint.",tradeoff:"Manual card and QR records do not settle external payments."},
  {challenge:"Keep operational history auditable",approach:"Append inventory movements, void evidence and cash adjustments rather than rewriting financial history.",tradeoff:"Reconciliation and recipe consumption are separate release concerns."}],
  verification:[
- {label:"163/163 source unit tests",kind:"Fresh check",detail:"Passed in the isolated development snapshot used for the previous capture; not a full acceptance run of the current private branch."},
+ {label:"Inventory and low-stock regression",kind:"Historical record",detail:"November 28 supervisor record: 163 application tests, four bridge-policy tests, disposable migrations and signed-in stock isolation and threshold checks passed."},
+ {label:"M1.15 and M1.16 guarded acceptance",kind:"Historical record",detail:"December 1 records show successful MFA/recovery, scoped access, restricted service suites, signed release checks, restored browser suites and 42 restored table digests/counts. These were disposable runs against the 3ad3de8 working tree, not a production release."},
  {label:"Authenticated local POS walkthrough",kind:"Fresh check",detail:"Synthetic owner, outlet and menu; real browser views of POS, order history and menu. No production transaction was made."},
- {label:"Release gates",kind:"Open gate",detail:"Independent threshold, device and recovery acceptance remains incomplete; no production or bank settlement claim."}],
+ {label:"Release gates",kind:"Open gate",detail:"M1.13 live authority integration, independent rollback/recovery and final M1.17 closure remain open. Physical hardware and external payment acceptance are not established."}],
  milestones:[
  {date:"Alpha 4 · increments 5–9",title:"Tenant-native foundations",detail:"Checkout, invitation onboarding, staff grants, menu and outlet audit."},
  {date:"Alpha 4 · increments 10–11",title:"Reporting and cash operations",detail:"Daily tender summaries, shift reconciliation and recorded voids."},
- {date:"2026-11-28",title:"Inventory ledger",detail:"Source history records stock ledger and low-stock threshold development; independent threshold acceptance pending."},
- {date:"2026-11-29",title:"Guarded restore refinement",detail:"Current private source history records restore preflight and error-handling changes; not a release."}],
- video:{file:"tavriq-pos",poster:"/images/tavriq-pos.webp",kind:"Live local browser recording · synthetic data",steps:["Inspect an authenticated outlet POS with the demonstration menu.","Open the outlet order history.","Inspect tenant-native menu administration."]}
+ {date:"2026-11-28",title:"Inventory ledger",detail:"Source history records stock ledger and low-stock threshold development; supervisor-verified low-stock checks recorded."},
+ {date:"2026-11-29",title:"Guarded restore refinement",detail:"Current private source history records restore preflight and error-handling changes; not a release."},
+ {date:"2026-12-01",title:"MFA and restricted-runtime security",detail:"Guarded M1.15/16 passed; independent authority protocol rehearsal passed. Live auth-store coordination and final closure are still open."}],
+ interfaceReel:{file:"tavriq-interface",poster:"/images/gallery/phase14/tavriq-invitation.webp",description:"New screenshot reel of invitation-only entry and responsive sign-in on local preview 2efda5f; form values visually concealed. Historical authenticated POS footage below is retained separately."},
+ video:{file:"tavriq-pos",poster:"/images/tavriq-pos.webp",kind:"Historical local browser recording · synthetic data",steps:["Inspect an authenticated outlet POS with the demonstration menu.","Open the outlet order history.","Inspect tenant-native menu administration."]}
  },
  "startek-nexus":{
- overview:"A CRM development candidate for client relationships, projects, task coordination and staff management. The reviewed source uses a clean-install schema with server-side access controls; publication and independent release approval are intentionally outstanding.",
+ overview:"A CRM development candidate for client relationships, projects, task coordination and staff management. The existing CRM supports dashboard, clients, projects, staff and accessible task/Kanban workflows. SAAS-06.4 (04a4c36, 1 December 2026) adds a separate disposable-only tenant identity and discovery candidate; commercial login and signup are not active.",
  architecture:[
  {title:"CRM dashboard",tech:"Next.js / React",detail:"Client and project lists, task boards, staff and activity views."},
  {title:"Authenticated routes",tech:"Next.js route handlers / Zod",detail:"Validate sessions, operational permissions and request data before mutations."},
  {title:"Record services",tech:"TypeScript / Prisma",detail:"Check links between records, scope list queries, archive records and append audit events."},
- {title:"Database safeguards",tech:"PostgreSQL",detail:"Relational constraints, restricted runtime roles, session invalidation and authentication admission functions."}],
+ {title:"Database safeguards",tech:"PostgreSQL",detail:"Relational constraints, restricted runtime roles, session invalidation and authentication admission functions."},
+ {title:"Tenant foundation candidate",tech:"PostgreSQL / TypeScript",detail:"Sealed runtime configuration, guarded workspace adapters and separate tenant identity/discovery, tested only in disposable QA; not mounted in production."}],
  data:[
  {entity:"Client → Project → Task",relationship:"A project may link to a client; tasks may link to a project.",invariant:"Links are validated and archive state is preserved."},
  {entity:"Staff → Task",relationship:"A staff profile may be assigned tasks.",invariant:"Assignment references an eligible staff record."},
@@ -63,14 +68,17 @@ export const flagshipEvidence:Record<string,FlagshipEvidence>={
  {challenge:"Retain business relationships",approach:"Use foreign keys, explicit archive state and validated record links.",tradeoff:"Archiving and recovery need deliberate policies rather than destructive deletion."},
  {challenge:"Prevent premature release",approach:"Separate reproducible QA from signed review and publication approval.",tradeoff:"A successful build or browser capture does not establish authorization to publish."}],
  verification:[
- {label:"Synthetic authenticated browser walkthrough",kind:"Fresh check",detail:"A restricted runtime role and isolated PostgreSQL schema served the dashboard, projects and staff screens."},
- {label:"Source unit checks",kind:"Fresh check",detail:"16/16 passed in a clean Git-backed local checkout. The initial source-archive run failed the Git-dependent review-gate test; the correct checkout resolved it."},
- {label:"Publication",kind:"Open gate",detail:"Independent signed review and repository publication approval remain outstanding."}],
+ {label:"SAAS-06.4 guarded QA",kind:"Historical record",detail:"December 1 saved acceptance reports 14 gates, 16 unit, 22 integration and 22 Chromium tests passing (60 total). This is recorded disposable QA evidence, not a new run or commercial release."},
+ {label:"UX visual matrix",kind:"Historical record",detail:"New gallery images originate from the signed-in synthetic QA visual matrix: dashboard, projects, clients, Kanban and mobile screens."},
+ {label:"Tenant boundary design",kind:"Historical record",detail:"Distinct restricted authentication identity, signed cookie and membership-filtered workspace discovery. Runtime and migration credentials are separate in the disposable contract; the legacy CRM connection is unchanged."},
+ {label:"Production and publication",kind:"Open gate",detail:"Identity-to-workspace integration, shared quotas, TLS, tenant CRUD, restore and independent release approval remain open. Public signup is disabled."}],
  milestones:[
  {date:"2026-11-27",title:"Clean-install source candidate",detail:"Reviewed initial local commit includes CRM routes, database baseline, auth safeguards and QA scripts."},
  {date:"2026-11-29",title:"Portfolio walkthrough",detail:"Captured synthetic project and staff views from an authenticated local candidate."},
+ {date:"2026-12-01",title:"SAAS-06.2–06.4",detail:"Restricted connection factory, guarded workspace HTTP adapters and separate tenant identity/discovery candidate; no commercial activation."},
  {date:"Pending",title:"Release acceptance",detail:"Complete independent review, approved publication and production validation."}],
- video:{file:"startek-nexus",poster:"/images/startek-nexus.webp",kind:"Live local browser recording · isolated synthetic data",steps:["Review dashboard counts populated with synthetic records.","Inspect the projects workspace.","Inspect the staff workspace."]}
+ interfaceReel:{file:"nexus-interface",poster:"/images/gallery/phase14/nexus-dashboard.webp",description:"New screenshot reel from the SAAS-06.4 synthetic Chromium QA visual matrix; existing CRM interfaces, not the unmounted tenant login candidate."},
+ video:{file:"startek-nexus",poster:"/images/startek-nexus.webp",kind:"Historical local browser recording · isolated synthetic data",steps:["Review dashboard counts populated with synthetic records.","Inspect the projects workspace.","Inspect the staff workspace."]}
  },
  "startek-print-hub-pos":{
  overview:"A touch-first business POS for print-job operations. Its V1 design deliberately uses manually described invoice and quotation lines rather than product or SKU catalogues. Payment records, print jobs and cash reconciliation share authoritative transactional data.",

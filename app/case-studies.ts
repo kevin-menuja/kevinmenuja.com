@@ -71,13 +71,14 @@ export const caseStudies:Record<string,CaseStudy>={
  },
 "tavriq-pos": {
     "category": "business",
-    "status": "Under development · Alpha 4",
+    "status": "Under development · M1 security acceptance",
     "revision": "",
     "role": "Independent · Restaurant SaaS",
     "features": [
       "Tenant-scoped restaurant and outlet workspaces",
       "Transactional checkout and recorded tenders",
-      "Outlet reporting and inventory movement history"
+      "Outlet reporting, cash reconciliation and inventory movement history",
+      "Receipt previews, device registry and MFA security foundations"
     ],
     "decisions": [],
     "evidence": [],
@@ -85,13 +86,14 @@ export const caseStudies:Record<string,CaseStudy>={
   },
   "startek-nexus": {
     "category": "business",
-    "status": "Development candidate",
+    "status": "Under development · SAAS-06.4 candidate",
     "revision": "",
     "role": "Business operations · CRM",
     "features": [
       "Client and project management",
       "Task lists and Kanban workspace",
-      "Staff access and business audit events"
+      "Staff access and business audit events",
+      "Responsive CRM dashboard, directories and Kanban"
     ],
     "decisions": [],
     "evidence": [],

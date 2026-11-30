@@ -28,6 +28,7 @@ export function FlagshipTechnicalDetail({evidence:e}:{evidence:FlagshipEvidence}
  </section>
  <section className="case-block flagship-detail" aria-labelledby="demo-title">
   <p className="eyebrow">APPLICATION WALKTHROUGH</p><h2 id="demo-title"><Icon icon={Film} size="lg"/> Project demonstration</h2>
+  {e.interfaceReel&&<div className="interface-reel"><h3>Latest interface highlights</h3><p>{e.interfaceReel.description}</p><video controls preload="none" playsInline width="1280" height="800" poster={e.interfaceReel.poster} aria-label="Screenshot reel"><source src={"/media/phase14/"+e.interfaceReel.file+".mp4"} type="video/mp4"/></video><p>Silent screenshot sequence, not a recording of live interaction.</p></div>}
   <p>{e.video.kind}. Silent visual demonstration; a text walkthrough is available below.</p>
   <WalkthroughPlayer file={e.video.file} poster={e.video.poster} label={e.video.kind}/>
   <ol className="flagship-steps">{e.video.steps.map(step=><li key={step}>{step}</li>)}</ol>

@@ -546,3 +546,22 @@ test("local brand sprite resolves authentic icons without losing accessible link
   await expect.poll(()=>visible.evaluate((el:SVGGraphicsElement)=>el.getBBox().width)).toBeGreaterThan(0);
  }
 });
+
+test("updated Tavriq and Nexus evidence galleries and video reels",async({page,request})=>{
+ for(const [slug,file,duration] of [["tavriq-pos","tavriq-interface",9],["startek-nexus","nexus-interface",18]] as const){
+  await page.goto("/projects/"+slug);
+  const reel=page.locator(".interface-reel");
+  await expect(reel.getByRole("heading",{name:"Latest interface highlights"})).toBeVisible();
+  await expect(reel).toContainText("Silent screenshot sequence");
+  const r=await request.get("/media/phase14/"+file+".mp4");expect(r.status()).toBe(200);expect(r.headers()["content-type"]).toContain("video/mp4");
+  const v=reel.locator("video");
+  await v.evaluate((video:HTMLVideoElement)=>{video.preload="metadata";video.load()});
+  await expect.poll(()=>v.evaluate((video:HTMLVideoElement)=>video.readyState)).toBeGreaterThan(0);
+  expect(await v.evaluate((video:HTMLVideoElement)=>({w:video.videoWidth,h:video.videoHeight,d:Math.round(video.duration)}))).toEqual({w:1280,h:800,d:duration});
+  await v.evaluate((video:HTMLVideoElement)=>{video.muted=true;return video.play()});
+  await expect.poll(()=>v.evaluate((video:HTMLVideoElement)=>video.currentTime)).toBeGreaterThan(0);
+  await v.evaluate((video:HTMLVideoElement)=>video.pause());
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ }
+});

@@ -20,7 +20,7 @@ const additions: Project[] = [
     "summary": "A modular multi-restaurant operations platform designed around tenant isolation, outlet workflows and reliable point-of-sale transactions.",
     "problem": "Restaurant operators need separated workspaces, reliable checkout and visibility into outlet operations.",
     "implementation": "Next.js, TypeScript, Prisma and PostgreSQL. Local development includes tenant-scoped checkout, staff access, reporting and inventory workflows.",
-    "evidence": "The local development README records supervisor-verified checkout, reporting and inventory workflows. This is a separate development project.",
+    "evidence": "December 1 development records show guarded M1.15/16 security and recovery acceptance, with M1.13 live authority integration still open. Separate preview and historical UI evidence.",
     "limitations": "Under active development; private source, local-only prototype and no public production or demo availability claimed.",
     "stack": [
       "Next.js",
@@ -32,7 +32,7 @@ const additions: Project[] = [
     "development": true,
     "image": "/images/tavriq-pos.webp",
     "imageAlt": "Tavriq POS authenticated outlet point-of-sale with synthetic menu items",
-    "imageNote": "Actual local Alpha 4 POS · synthetic data",
+    "imageNote": "Historical local POS capture · synthetic data",
     "number": "00"
   },
   {
@@ -42,7 +42,7 @@ const additions: Project[] = [
     "summary": "A CRM for coordinating clients, projects, tasks and staff within a business operations workspace.",
     "problem": "Business teams need a shared place to manage client relationships, projects and work assignments.",
     "implementation": "Next.js application with Prisma and PostgreSQL, server-side authentication and authorization, and audit events.",
-    "evidence": "Reviewed the local source candidate README and application route inventory. The public repository exists but has no default branch available.",
+    "evidence": "SAAS-06.4 source and recorded disposable QA: 60 tests across unit, integration and Chromium; tenant identity/discovery remains an unmounted candidate.",
     "limitations": "Publication approval and current production acceptance are not established. Source and live demo links are withheld until available.",
     "stack": [
       "Next.js",
@@ -53,8 +53,8 @@ const additions: Project[] = [
     "publicSource": false,
     "development": true,
     "image": "/images/startek-nexus.webp",
-    "imageAlt": "Authenticated Startek Nexus CRM dashboard in an isolated empty QA database",
-    "imageNote": "Actual local CRM dashboard · synthetic QA environment",
+    "imageAlt": "Startek Nexus CRM dashboard from the SAAS-06.4 synthetic QA visual matrix",
+    "imageNote": "Actual CRM dashboard · SAAS-06.4 synthetic QA",
     "number": "00"
   },
   {

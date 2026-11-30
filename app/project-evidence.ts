@@ -76,6 +76,12 @@ export const additionalScreenshots:Record<string,Screenshot[]>={
   }
 ],
 "startek-nexus":[
+{"src": "/images/gallery/phase14/nexus-dashboard.webp", "alt": "CRM dashboard, dark theme", "note": "SAAS-06.4 · actual synthetic Chromium QA capture", "width": 1280, "height": 800},
+{"src": "/images/gallery/phase14/nexus-projects.webp", "alt": "Projects directory, dark theme", "note": "SAAS-06.4 · actual synthetic Chromium QA capture", "width": 1280, "height": 800},
+{"src": "/images/gallery/phase14/nexus-kanban.webp", "alt": "Task Kanban board, light theme", "note": "SAAS-06.4 · actual synthetic Chromium QA capture", "width": 1280, "height": 800},
+{"src": "/images/gallery/phase14/nexus-clients.webp", "alt": "Client directory, light theme", "note": "SAAS-06.4 · actual synthetic Chromium QA capture", "width": 1280, "height": 800},
+{"src": "/images/gallery/phase14/nexus-mobile.webp", "alt": "Mobile Kanban board", "note": "SAAS-06.4 · actual synthetic Chromium QA capture", "width": 390, "height": 844},
+{"src": "/images/gallery/phase14/nexus-login.webp", "alt": "Responsive sign-in, dark theme", "note": "SAAS-06.4 · actual synthetic Chromium QA capture", "width": 1280, "height": 800},
   {
     "src": "/images/gallery/phase8/nexus-dashboard.webp",
     "alt": "CRM dashboard with synthetic project and staff records",
@@ -99,6 +105,9 @@ export const additionalScreenshots:Record<string,Screenshot[]>={
   }
 ],
 "tavriq-pos":[
+{"src": "/images/gallery/phase14/tavriq-invitation.webp", "alt": "Invitation-only onboarding form", "note": "Local preview 2efda5f · form text concealed", "width": 1280, "height": 800},
+{"src": "/images/gallery/phase14/tavriq-signin.webp", "alt": "Tavriq sign-in interface", "note": "Local preview 2efda5f · form text concealed", "width": 1280, "height": 800},
+{"src": "/images/gallery/phase14/tavriq-mobile.webp", "alt": "Mobile sign-in interface", "note": "Local preview 2efda5f · form text concealed", "width": 390, "height": 844},
   {
     "src": "/images/gallery/phase8/tavriq-checkout.webp",
     "alt": "Outlet POS with synthetic menu",
